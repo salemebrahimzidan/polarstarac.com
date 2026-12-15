@@ -1,0 +1,58 @@
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { ArticleBody } from '../../components/ArticleBody.tsx'
+import { PageHero } from '../../components/PageHero.tsx'
+import { Seo } from '../../components/Seo.tsx'
+import { pages, postHref } from '../../content/paths.ts'
+import { getPost, posts } from '../../content/posts.ts'
+import { company } from '../../content/site.ts'
+
+export default function PostPage() {
+  const { slug = '' } = useParams()
+  const { pathname } = useLocation()
+  const post = getPost(slug || pathname)
+  if (!post) {
+    return (
+      <section className="mx-auto max-w-3xl px-4 py-20">
+        <h1 className="text-3xl font-extrabold">المقال غير موجود</h1>
+        <Link to={pages.blog} className="mt-4 inline-flex font-bold text-gold-deep">العودة إلى المدونة</Link>
+      </section>
+    )
+  }
+  return (
+    <>
+      <Seo
+        title={`${post.title} | ${company.short}`}
+        description={post.description}
+        path={postHref(post.slug)}
+        image={post.image.jpg}
+        type="article"
+        crumbs={[
+          { name: 'الرئيسية', path: '/' },
+          { name: 'المدونة', path: pages.blog },
+          { name: post.title, path: postHref(post.slug) },
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: post.title,
+          datePublished: post.date,
+          author: { '@type': 'Organization', name: company.name },
+          description: post.description,
+        }}
+      />
+      <PageHero title={post.title} text={post.description} image={post.image} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'المدونة', path: pages.blog }, { name: 'المقال', path: postHref(post.slug) }]} />
+      <article className="mx-auto max-w-3xl px-4 py-12">
+        <time dateTime={post.date} className="text-sm text-muted">{post.date}</time>
+        <div className="mt-6 rounded-3xl bg-white p-6 ring-1 ring-black/5 md:p-8">
+          <ArticleBody text={post.body} />
+        </div>
+        <h2 className="mt-10 text-xl font-extrabold">مقالات أخرى</h2>
+        <ul className="mt-4 space-y-2">
+          {posts.filter((item) => item.slug !== post.slug).slice(0, 4).map((item) => (
+            <li key={item.slug}><Link to={postHref(item.slug)} className="font-semibold hover:text-gold-deep">{item.title}</Link></li>
+          ))}
+        </ul>
+      </article>
+    </>
+  )
+}

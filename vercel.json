@@ -1,0 +1,33 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/من-نحن", "permanent": true },
+    { "source": "/branches", "destination": "/فروعنا", "permanent": true },
+    { "source": "/services", "destination": "/خدماتنا", "permanent": true },
+    { "source": "/certificates", "destination": "/الشهادات-و-الضمانات", "permanent": true },
+    { "source": "/contact", "destination": "/تواصل-معنا", "permanent": true },
+    { "source": "/blog", "destination": "/المدونة", "permanent": true },
+    { "source": "/privacy", "destination": "/سياسة-الخصوصية", "permanent": true },
+    { "source": "/terms", "destination": "/الشروط-والأحكام", "permanent": true },
+    { "source": "/services/vrf-system", "destination": "/توريد-وتركيب-انظمه-vrf-سيستم-للمشاريع-في", "permanent": true },
+    { "source": "/services/ac-supply-jeddah", "destination": "/توريد-وتركيب", "permanent": true },
+    { "source": "/services/hvac-consulting", "destination": "/hvac-engineering-consulting", "permanent": true },
+    { "source": "/services/periodic-maintenance", "destination": "/الصيانة-الدورية", "permanent": true },
+    { "source": "/services/ac-repair", "destination": "/ac-repair-jeddah", "permanent": true },
+    { "source": "/services/central-duct", "destination": "/central-ac-duct-installation", "permanent": true },
+    { "source": "/services/ac-warranty", "destination": "/ضمان-شامل-للمكيفات-وأنظمة-التكييف", "permanent": true },
+    { "source": "/services/central-jeddah-makkah", "destination": "/central-ac-jeddah", "permanent": true },
+    { "source": "/services/jeddah-install-maintenance", "destination": "/شركه-تركيب-وصيانه-التكييف-بجدة", "permanent": true },
+    { "source": "/blog/makkah-residential-building-ac", "destination": "/makkah-residential-building-ac", "permanent": true },
+    { "source": "/blog/villa-ac-installation-tips-jeddah", "destination": "/villa-ac-installation-tips-jeddah", "permanent": true },
+    { "source": "/blog/contral-ac-maintenance-guide", "destination": "/contral-ac-maintenance-guide", "permanent": true },
+    { "source": "/blog/vrf-hvac-saudi", "destination": "/vrf-hvac-saudi", "permanent": true },
+    { "source": "/blog/central-vs-concealed", "destination": "/الفرق-بين-المكيف-المركزي-والمخفي", "permanent": true },
+    { "source": "/blog/polarstar-ducting-central-ac-jeddah", "destination": "/polarstar-ducting-central-ac-jeddah", "permanent": true },
+    { "source": "/blog/polarstar-central-jeddah-makkah", "destination": "/شركه-بولار-ستار-للتكييف-المركزي-والمق", "permanent": true },
+    { "source": "/blog/vrf-system-jeddah", "destination": "/نظام-تكييف-vrf", "permanent": true },
+    { "source": "/blog/vrv-hotel-maintenance", "destination": "/نظام-تكييف-vrv", "permanent": true },
+    { "source": "/blog/hvac-system-types", "destination": "/انواع-انظمة-التكييف", "permanent": true },
+    { "source": "/blog/central-ac-types", "destination": "/انواع-المكيف-المركزي", "permanent": true }
+  ]
+}
