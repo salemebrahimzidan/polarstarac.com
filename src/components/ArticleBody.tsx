@@ -35,9 +35,9 @@ export function ArticleBody({ text }: { text: string }) {
         const lines = block.split('\n')
         if (lines.every((line) => line.startsWith('- '))) {
           return (
-            <ul key={index} className="space-y-2 pe-5">
+            <ul key={index} className="space-y-2 ps-5">
               {lines.map((line) => (
-                <li key={line} className="relative before:absolute before:top-3 before:-right-4 before:size-1.5 before:rounded-full before:bg-gold">
+                <li key={line} className="relative before:absolute before:top-3 before:-start-4 before:size-1.5 before:rounded-full before:bg-gold">
                   {line.slice(2)}
                 </li>
               ))}

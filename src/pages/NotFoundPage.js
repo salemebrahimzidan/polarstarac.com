@@ -1,0 +1,6 @@
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Link } from 'react-router-dom';
+import { Seo } from '../components/Seo.tsx';
+export default function NotFoundPage() {
+    return (_jsxs(_Fragment, { children: [_jsx(Seo, { title: "\u0627\u0644\u0635\u0641\u062D\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629 | \u0628\u0648\u0644\u0627\u0631 \u0633\u062A\u0627\u0631", description: "\u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0645\u0648\u0642\u0639 \u0628\u0648\u0644\u0627\u0631 \u0633\u062A\u0627\u0631.", path: "/404" }), _jsxs("section", { className: "shell py-24", children: [_jsx("h1", { className: "text-4xl font-extrabold", children: "\u0627\u0644\u0635\u0641\u062D\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629" }), _jsx("p", { className: "mt-3 text-muted", children: "\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0631\u0627\u0628\u0637 \u0623\u0648 \u0627\u0631\u062C\u0639 \u0625\u0644\u0649 \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629." }), _jsx(Link, { to: "/", className: "btn btn-ink mt-6", children: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })] })] }));
+}

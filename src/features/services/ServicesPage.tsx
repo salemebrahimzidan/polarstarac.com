@@ -2,25 +2,17 @@ import { Link } from 'react-router-dom'
 import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { pages, serviceHref } from '../../content/paths.ts'
-import { services } from '../../content/services.ts'
-import { workSteps } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
+import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function ServicesPage() {
+  const copy = useCopy()
+  const { services, workSteps } = useLocalized()
+  const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.services.title, path: pages.services }]
   return (
     <>
-      <Seo
-        title="خدماتنا - شركة بولار ستار للتكييف والمقاولات"
-        description="باقة خدمات التكييف: VRF، التوريد والتركيب، الصيانة، إصلاح الأعطال، الاستشارات، والضمان."
-        path={pages.services}
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'خدماتنا', path: pages.services }]}
-      />
-      <PageHero
-        title="خدماتنا"
-        text="حلول هندسية متكاملة للتكييف والتبريد. باقة شاملة من الخدمات المتخصصة لتلبية احتياجات القطاعات بأعلى معايير الجودة والكفاءة."
-        image={photos.industrial}
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'خدماتنا', path: pages.services }]}
-      />
+      <Seo title={copy.services.seoTitle} description={copy.services.seoDescription} path={pages.services} crumbs={crumbs} />
+      <PageHero title={copy.services.title} text={copy.services.lead} image={photos.industrial} crumbs={crumbs} />
       <section className="shell py-16">
         <div className="grid gap-4 md:grid-cols-2">
           {services.map((service, index) => (
@@ -31,7 +23,7 @@ export default function ServicesPage() {
             </Link>
           ))}
         </div>
-        <h2 className="mt-14 text-2xl font-extrabold">كيف نعمل معك</h2>
+        <h2 className="mt-14 text-2xl font-extrabold">{copy.services.how}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {workSteps.map((step, index) => (
             <article key={step.title} className="rounded-3xl bg-ink p-6 text-white">

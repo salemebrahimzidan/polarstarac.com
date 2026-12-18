@@ -1,0 +1,9 @@
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { ContactForm } from '../components/ContactForm.tsx';
+import { PageIntro } from '../components/PageIntro.tsx';
+import { Seo } from '../components/Seo.tsx';
+import { pages } from '../content/paths.ts';
+import { company, mailHref, telHref, whatsappHref } from '../content/site.ts';
+export default function ContactPage() {
+    return (_jsxs(_Fragment, { children: [_jsx(Seo, { title: "\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627 - \u0634\u0631\u0643\u0629 \u0628\u0648\u0644\u0627\u0631 \u0633\u062A\u0627\u0631 \u0644\u0644\u062A\u0643\u064A\u064A\u0641 \u0648\u0627\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A", description: `تواصل مع ${company.short} في جدة: ${company.phoneDisplay}، واتساب، و${company.email}.`, path: pages.contact, crumbs: [{ name: 'الرئيسية', path: '/' }, { name: 'تواصل معنا', path: pages.contact }] }), _jsx(PageIntro, { title: "\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627", text: `${company.address} — ${company.addressDetail}. ${company.hours}` }), _jsxs("section", { className: "shell grid gap-8 py-14 lg:grid-cols-[0.8fr_1.2fr]", children: [_jsxs("ul", { className: "space-y-3 text-lg font-bold", children: [_jsx("li", { children: _jsx("a", { href: telHref(), children: company.phoneDisplay }) }), _jsx("li", { children: _jsxs("a", { href: whatsappHref(), children: ["\u0648\u0627\u062A\u0633\u0627\u0628 ", company.whatsapp] }) }), _jsx("li", { children: _jsx("a", { href: mailHref(), children: company.email }) }), _jsx("li", { children: _jsx("a", { href: company.maps, target: "_blank", rel: "noreferrer", children: "\u0627\u0641\u062A\u062D \u0627\u0644\u062E\u0631\u064A\u0637\u0629" }) }), _jsx("li", { className: "text-base font-semibold text-muted", children: company.reply })] }), _jsx(ContactForm, {})] })] }));
+}
