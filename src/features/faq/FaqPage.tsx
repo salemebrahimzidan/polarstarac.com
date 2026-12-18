@@ -1,19 +1,21 @@
 import { pages } from '../../content/paths.ts'
 import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
-import { faqPageItems, homeFaqs } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
-
-const items = [...faqPageItems, ...homeFaqs]
+import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function FaqPage() {
+  const copy = useCopy()
+  const { faqPageItems, homeFaqs } = useLocalized()
+  const items = [...faqPageItems, ...homeFaqs]
+  const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.faq.title, path: pages.faq }]
   return (
     <>
       <Seo
-        title="أسئلة شائعة عن التكييف في جدة | بولار ستار"
-        description="أسئلة شائعة عن توريد VRF وصيانة التكييف المركزي وخدمات مقاولات التكييف لدى بولار ستار."
+        title={copy.faq.seoTitle}
+        description={copy.faq.seoDescription}
         path={pages.faq}
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'الأسئلة الشائعة', path: pages.faq }]}
+        crumbs={crumbs}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
@@ -24,7 +26,7 @@ export default function FaqPage() {
           })),
         }}
       />
-      <PageHero title="الأسئلة الشائعة" text="إجابات منشورة حول خدمات التكييف المركزي وVRF في جدة ومكة." image={photos.office} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'الأسئلة الشائعة', path: pages.faq }]} />
+      <PageHero title={copy.faq.title} text={copy.faq.lead} image={photos.office} crumbs={crumbs} />
       <section className="mx-auto max-w-3xl space-y-3 px-4 py-16">
         {items.map((item) => (
           <details key={item.q} className="rounded-2xl bg-white p-5 ring-1 ring-black/5">

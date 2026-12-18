@@ -1,0 +1,10 @@
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Link } from 'react-router-dom';
+import { PageIntro } from '../components/PageIntro.tsx';
+import { Seo } from '../components/Seo.tsx';
+import { pages, postHref } from '../content/paths.ts';
+import { posts } from '../content/posts.ts';
+import { SmartImage } from '../ui/SmartImage.tsx';
+export default function BlogPage() {
+    return (_jsxs(_Fragment, { children: [_jsx(Seo, { title: "\u0627\u0644\u0645\u062F\u0648\u0646\u0629 - \u0634\u0631\u0643\u0629 \u0628\u0648\u0644\u0627\u0631 \u0633\u062A\u0627\u0631 \u0644\u0644\u062A\u0643\u064A\u064A\u0641 \u0648\u0627\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A", description: "\u0645\u0642\u0627\u0644\u0627\u062A \u0639\u0646 \u0627\u0644\u062A\u0643\u064A\u064A\u0641 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0648VRF \u0648\u0627\u0644\u062F\u0643\u062A \u0648\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0641\u064A \u062C\u062F\u0629 \u0648\u0645\u0643\u0629.", path: pages.blog, crumbs: [{ name: 'الرئيسية', path: '/' }, { name: 'المدونة', path: pages.blog }] }), _jsx(PageIntro, { title: "\u0627\u0644\u0645\u062F\u0648\u0646\u0629", text: "\u0645\u0642\u0627\u0644\u0627\u062A \u0645\u0646 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0646 \u0627\u0644\u062A\u0643\u064A\u064A\u0641 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0648\u0623\u0646\u0638\u0645\u0629 VRF \u0648\u0627\u0644\u0635\u064A\u0627\u0646\u0629." }), _jsx("section", { className: "shell grid gap-4 py-14 md:grid-cols-2 lg:grid-cols-3", children: posts.map((post) => (_jsxs(Link, { to: postHref(post.slug), className: "panel overflow-hidden", children: [_jsx(SmartImage, { image: post.image, alt: "", className: "h-44 w-full object-cover" }), _jsxs("div", { className: "p-5", children: [_jsx("time", { className: "text-xs text-muted", dateTime: post.date, children: post.date }), _jsx("h2", { className: "mt-2 text-lg font-extrabold leading-7", children: post.title }), _jsx("p", { className: "mt-2 text-sm leading-7 text-muted", children: post.description })] })] }, post.slug))) })] }));
+}

@@ -15,6 +15,7 @@ import ProjectsPage from '../features/projects/ProjectsPage.tsx'
 import ServicePage from '../features/services/ServicePage.tsx'
 import ServicesPage from '../features/services/ServicesPage.tsx'
 import HomePage from '../features/home/HomePage.tsx'
+import { PreferencesProvider } from '../i18n/context.tsx'
 
 function segment(path: string) {
   return path.replace(/^\//, '')
@@ -22,6 +23,7 @@ function segment(path: string) {
 
 export function AppRoutes() {
   return (
+    <PreferencesProvider>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
@@ -59,6 +61,7 @@ export function AppRoutes() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </PreferencesProvider>
   )
 }
 

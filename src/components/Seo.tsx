@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { SITE_URL, company } from '../content/site.ts'
+import { usePreferences } from '../i18n/context.tsx'
 
 type Crumb = { name: string; path: string }
 
@@ -40,6 +41,7 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
 }
 
 export function Seo({ title, description, path, image, type = 'website', crumbs, jsonLd }: Props) {
+  const { locale } = usePreferences()
   const absoluteImage = image ? (image.startsWith('http') ? image : `${SITE_URL}${image}`) : undefined
   if (typeof document === 'undefined') {
     headSnapshot = { title, description, path, image: absoluteImage, type, crumbs, jsonLd }
@@ -47,22 +49,16 @@ export function Seo({ title, description, path, image, type = 'website', crumbs,
   useEffect(() => {
     const url = `${SITE_URL}${path}`
     document.title = title
-    document.documentElement.lang = 'ar'
-    document.documentElement.dir = 'rtl'
+    document.documentElement.lang = locale
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
     upsertMeta('name', 'description', description)
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)
     upsertMeta('property', 'og:type', type)
     upsertMeta('property', 'og:url', url)
-    upsertMeta('property', 'og:locale', 'ar_SA')
+    upsertMeta('property', 'og:locale', locale === 'ar' ? 'ar_SA' : 'en_US')
     upsertMeta('property', 'og:site_name', company.name)
-    upsertMeta('name', 'twitter:card', 'summary_large_image')
-    upsertMeta('name', 'twitter:title', title)
-    upsertMeta('name', 'twitter:description', description)
-    if (absoluteImage) {
-      upsertMeta('property', 'og:image', absoluteImage)
-      upsertMeta('name', 'twitter:image', absoluteImage)
-    }
+    if (absoluteImage) upsertMeta('property', 'og:image', absoluteImage)
 
     let canonical = document.head.querySelector('link[rel="canonical"]')
     if (!canonical) {
@@ -93,11 +89,10 @@ export function Seo({ title, description, path, image, type = 'website', crumbs,
     script.text = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)
     document.head.querySelectorAll('script[data-seo="page"]').forEach((node) => node.remove())
     if (schemas.length > 0) document.head.appendChild(script)
-
     return () => {
       script.remove()
     }
-  }, [title, description, path, image, type, crumbs, jsonLd])
+  }, [title, description, path, image, type, crumbs, jsonLd, absoluteImage, locale])
 
   return null
 }
@@ -119,13 +114,17 @@ export function organizationSchema() {
     },
     openingHours: 'Sa-Th 07:00-22:00',
     areaServed: ['جدة', 'مكة المكرمة'],
-    sameAs: [
-      'https://www.facebook.com/Polarstarhvac',
-      'https://www.instagram.com/polar_star_hvac',
-      'https://www.tiktok.com/@polarstarhvac',
-      'https://www.linkedin.com/company/146744192/',
-      'https://www.youtube.com/@polarstar_hvac',
-      'https://x.com/PolarStarHvac',
-    ],
+    sameAs: socialsHref(),
   }
+}
+
+function socialsHref() {
+  return [
+    'https://www.facebook.com/Polarstarhvac',
+    'https://www.instagram.com/polar_star_hvac',
+    'https://www.tiktok.com/@polarstarhvac',
+    'https://www.linkedin.com/company/146744192/',
+    'https://www.youtube.com/@polarstar_hvac',
+    'https://x.com/PolarStarHvac',
+  ]
 }

@@ -1,0 +1,9 @@
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { PageIntro } from '../components/PageIntro.tsx';
+import { Seo } from '../components/Seo.tsx';
+import { pages } from '../content/paths.ts';
+import { faqPageItems, homeFaqs } from '../content/site.ts';
+const items = [...faqPageItems, ...homeFaqs];
+export default function FaqPage() {
+    return (_jsxs(_Fragment, { children: [_jsx(Seo, { title: "\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0634\u0627\u0626\u0639\u0629 - \u0634\u0631\u0643\u0629 \u0628\u0648\u0644\u0627\u0631 \u0633\u062A\u0627\u0631 \u0644\u0644\u062A\u0643\u064A\u064A\u0641 \u0648\u0627\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A", description: "\u0625\u062C\u0627\u0628\u0627\u062A \u0639\u0646 \u062A\u0648\u0631\u064A\u062F \u0648\u062A\u0631\u0643\u064A\u0628 \u0648\u0635\u064A\u0627\u0646\u0629 \u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u062A\u0643\u064A\u064A\u0641 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0648VRF \u0641\u064A \u062C\u062F\u0629 \u0648\u0645\u0643\u0629.", path: pages.faq, crumbs: [{ name: 'الرئيسية', path: '/' }, { name: 'الأسئلة الشائعة', path: pages.faq }] }), _jsx(PageIntro, { title: "\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0634\u0627\u0626\u0639\u0629", text: "\u0625\u062C\u0627\u0628\u0627\u062A \u0645\u0646 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0646 \u0627\u0644\u062A\u0643\u064A\u064A\u0641 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0648\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0648\u0623\u0646\u0638\u0645\u0629 VRF." }), _jsx("section", { className: "shell max-w-3xl space-y-3 py-14", children: items.map((item) => (_jsxs("details", { className: "panel p-4", children: [_jsx("summary", { className: "cursor-pointer font-extrabold", children: item.q }), _jsx("p", { className: "mt-3 leading-8 text-muted", children: item.a })] }, item.q))) })] }));
+}
