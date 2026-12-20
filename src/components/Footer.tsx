@@ -68,7 +68,7 @@ export function Footer() {
               <span className="block text-white/50">{company.reply}</span>
             </li>
           </ul>
-          <div className="mt-5 flex flex-nowrap gap-1.5 sm:gap-2 lg:gap-1.5">
+          <div className="mt-5 flex flex-wrap gap-1.5 sm:gap-2 lg:gap-1.5">
             {socials.map((item) => {
               const Icon = socialIcons[item.name]
               return (

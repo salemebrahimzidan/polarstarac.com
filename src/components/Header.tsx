@@ -208,7 +208,16 @@ export function Header() {
           <button type="button" className="nav-overlay fixed inset-0 z-[70]" aria-label={copy.actions.closeMenu} onClick={() => setOpen(false)} />
           <aside className="nav-drawer fixed inset-y-0 end-0 z-[70] flex w-full flex-col sm:w-[min(100%,20rem)]" role="dialog" aria-modal="true" aria-label={copy.nav.main}>
             <div className="nav-drawer-head flex items-center justify-between px-4 py-3">
-              <span className="nav-brand">{company.short}</span>
+              <Link to="/" className="flex min-w-0 items-center gap-2" onClick={() => setOpen(false)}>
+                <img
+                  src="/logo.png"
+                  alt=""
+                  width={520}
+                  height={520}
+                  className="nav-logo-icon"
+                />
+                <span className="nav-brand">{company.short}</span>
+              </Link>
               <div className="flex items-center gap-2">
                 <LanguageMenu />
                 <button type="button" className="nav-menu" aria-label={copy.actions.closeMenu} onClick={() => setOpen(false)}>
