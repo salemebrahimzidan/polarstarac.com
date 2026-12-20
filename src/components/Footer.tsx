@@ -78,7 +78,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={item.name}
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-white/15 hover:ring-gold sm:size-10 lg:size-9"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:-translate-y-0.5 sm:size-10 lg:size-9"
                 >
                   <Icon className="size-6 sm:size-7 lg:size-6" />
                 </a>

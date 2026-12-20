@@ -30,37 +30,37 @@ export default function ProjectsPage() {
         image={photos.tower}
         crumbs={crumbs}
       />
-      <section className="bg-paper py-16 md:py-20">
+      <section className="bg-paper py-10 md:py-20">
         <div className="shell">
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="flex flex-wrap gap-2">
           {projectCategories.map((category) => (
             <button
               key={category.id}
               type="button"
               onClick={() => setFilter(category.id)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${filter === category.id ? 'bg-gold text-white' : 'bg-white text-ink ring-1 ring-black/10'}`}
+              className={`rounded-full px-4 py-2 text-sm font-bold ${filter === category.id ? 'bg-gold text-white' : 'bg-white text-ink ring-1 ring-black/10'}`}
             >
               {category.label}
             </button>
           ))}
         </div>
-        <ul className="mt-6 divide-y divide-line overflow-hidden rounded-[1.2rem] bg-white ring-1 ring-black/5">
+        <ul className="mt-4 grid grid-cols-2 gap-2.5 md:mt-6 md:gap-3 lg:grid-cols-3">
           {visible.map((project) => {
-            const row = (
-              <span className="flex items-center justify-between gap-4 px-5 py-4">
-                <span className="font-extrabold text-ink">{project.name}</span>
-                <span className="flex shrink-0 items-center gap-3">
-                  {project.slug ? <span className="text-xs font-bold text-gold-deep">{copy.actions.details}</span> : null}
-                  <span className="text-sm font-bold text-gold">{project.area}</span>
+            const card = (
+              <span className="flex h-full flex-col justify-between gap-2 p-3 md:gap-3 md:p-5">
+                <span className="text-sm font-extrabold leading-6 text-ink md:text-base md:leading-7">{project.name}</span>
+                <span className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="text-xs font-bold text-gold md:text-sm">{project.area}</span>
+                  {project.slug ? <span className="text-[11px] font-bold text-gold-deep md:text-xs">{copy.actions.details}</span> : null}
                 </span>
               </span>
             )
             return project.slug ? (
-              <li key={project.name}>
-                <Link to={`/projects/${project.slug}`} className="block hover:bg-mist">{row}</Link>
+              <li key={`${project.category}-${project.name}`}>
+                <Link to={`/projects/${project.slug}`} className="panel block h-full hover:bg-mist">{card}</Link>
               </li>
             ) : (
-              <li key={`${project.category}-${project.name}`}>{row}</li>
+              <li key={`${project.category}-${project.name}`} className="panel">{card}</li>
             )
           })}
         </ul>
