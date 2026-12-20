@@ -3,19 +3,23 @@ import { SmartImage } from '../../components/SmartImage.tsx'
 import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { pages, postHref } from '../../content/paths.ts'
-import { posts } from '../../content/posts.ts'
 import { photos } from '../../content/media.ts'
+import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function BlogPage() {
+  const copy = useCopy()
+  const { posts } = useLocalized()
+  const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.blog.title, path: pages.blog }]
+
   return (
     <>
       <Seo
-        title="المدونة - شركة بولار ستار للتكييف والمقاولات"
-        description="مقالات بولار ستار عن التكييف المركزي وVRF وVRV والدكت وصيانة المكيفات في جدة ومكة."
+        title={copy.blog.seoTitle}
+        description={copy.blog.seoDescription}
         path={pages.blog}
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'المدونة', path: pages.blog }]}
+        crumbs={crumbs}
       />
-      <PageHero title="المدونة" text="أرشيف المقالات المنشورة عن أنظمة التكييف والمشاريع في جدة ومكة." image={photos.engineering} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'المدونة', path: pages.blog }]} />
+      <PageHero title={copy.blog.title} text={copy.blog.lead} image={photos.engineering} crumbs={crumbs} />
       <section className="bg-paper py-16 md:py-20">
         <div className="shell grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (

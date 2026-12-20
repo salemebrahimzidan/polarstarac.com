@@ -1,34 +1,39 @@
 import { AirVent, ArrowLeft, Check, ChevronDown, Clock, Layers, Sparkles, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PartnerStrip } from './PartnerStrip.tsx'
+import { ServiceAreaCards } from '../../components/ServiceAreaCards.tsx'
 import { SmartImage } from '../../components/SmartImage.tsx'
 import { Seo, organizationSchema } from '../../components/Seo.tsx'
-import { RatingStars } from '../../components/RatingStars.tsx'
 import { StatFigure } from '../../components/StatFigure.tsx'
 import { pages, postHref, serviceHref } from '../../content/paths.ts'
-import { posts } from '../../content/posts.ts'
-import { serviceAreas, showcase } from '../../content/projects.ts'
-import { services } from '../../content/services.ts'
-import {
-  company,
-  copperPoints,
-  copperSpecs,
-  extraServices,
-  homeFaqs,
-  qualitySpecs,
-  stats,
-  telHref,
-  warranties,
-  whatsappHref,
-} from '../../content/site.ts'
+import { telHref, whatsappHref } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
+import { useCopy, useLocalized } from '../../i18n/context.tsx'
+
+const pillIcons = [AirVent, Users, Sparkles, Layers] as const
 
 export default function HomePage() {
+  const copy = useCopy()
+  const home = copy.home
+  const {
+    company,
+    copperPoints,
+    copperSpecs,
+    extraServices,
+    homeFaqs,
+    posts,
+    qualitySpecs,
+    services,
+    showcase,
+    stats,
+    warranties,
+  } = useLocalized()
+
   return (
     <>
       <Seo
-        title="تكييف مركزي و VRF في جدة ومكة | بولار ستار للتكييف والمقاولات"
-        description="شركة بولار ستار للتكييف والمقاولات: تصميم وتنفيذ أنظمة التكييف المركزي وVRF وVRV والدكت في جدة ومكة."
+        title={home.seoTitle}
+        description={home.seoDescription}
         path="/"
         image={photos.city.jpg}
         jsonLd={organizationSchema()}
@@ -36,17 +41,17 @@ export default function HomePage() {
 
       <section className="bg-paper px-3 pb-4 pt-1 md:px-6">
         <div className="relative mx-auto min-h-[32rem] max-w-[1240px] overflow-hidden rounded-[1.75rem] bg-ink text-white md:min-h-[38rem]">
-          <SmartImage image={photos.hero} alt="وحدات تكييف مركزية على سطح مبنى" priority className="absolute inset-0 h-full w-full object-cover" width={1579} height={1334} />
+          <SmartImage image={photos.hero} alt={home.heroAlt} priority className="absolute inset-0 h-full w-full object-cover" width={1579} height={1334} />
           <div className="hero-shade absolute inset-0" />
           <div className="relative flex min-h-[32rem] items-center px-5 py-12 md:min-h-[38rem] md:px-12 md:py-16">
             <div className="hero-copy max-w-3xl border-s-2 border-gold ps-5 md:ps-7">
-              <p className="eyebrow ice">جدة ومكة</p>
+              <p className="eyebrow ice">{home.eyebrow}</p>
               <h1 className="hero-title mt-5 text-[1.85rem] font-extrabold leading-[1.35] md:text-[2.75rem] md:leading-[1.28]">
-                بولار ستار للتكييف المركزي وأنظمة VRF في جدة ومكة
+                {home.title}
               </h1>
-              <p className="hero-lead mt-5 max-w-xl text-base leading-8 md:text-lg">نحرص على تلبية جميع احتياجاتكم بأعلى معايير الجودة والكفاءة. تشمل خدماتنا تصميم وتنفيذ أنظمة التكييف المركزية والمنزلية، وتقنيات VRF وVRV، والدكت، وغرف التبريد.</p>
+              <p className="hero-lead mt-5 max-w-xl text-base leading-8 md:text-lg">{home.lead}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href={whatsappHref('مرحبًا، أرغب بطلب خدمة من بولار ستار')} className="btn btn-gold btn-cta">اتصل بنا الان <ArrowLeft className="size-4" /></a>
+                <a href={whatsappHref(home.whatsapp)} className="btn btn-gold btn-cta">{home.cta} <ArrowLeft className="size-4 ltr:rotate-180" /></a>
               </div>
             </div>
           </div>
@@ -66,24 +71,22 @@ export default function HomePage() {
           </div>
           <div>
             <p className="eyebrow">{company.english}</p>
-            <h2 className="mt-5 max-w-xl text-3xl font-extrabold leading-snug text-ink md:text-5xl md:leading-[1.15]">وجهتك الاولي في تصميم انظمه التكييف المركزي للمشاريع</h2>
+            <h2 className="mt-5 max-w-xl text-3xl font-extrabold leading-snug text-ink md:text-5xl md:leading-[1.15]">{home.introTitle}</h2>
             <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-              نقدم تقنيات مثل VRF وVRV، مع فريق فني متخصص وخدمات شاملة للمشاريع السكنية والتجارية.
+              {home.introText}
             </p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {([
-                ['انظمة تكييف متطورة', AirVent],
-                ['فريق فني متخصص', Users],
-                ['احدث التقنيات', Sparkles],
-                ['خدمات شاملة', Layers],
-              ] as const).map(([item, Icon]) => (
-                <li key={item} className="flex items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-gold shadow-sm ring-1 ring-black/5">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-extrabold leading-6 text-ink">{item}</span>
-                </li>
-              ))}
+              {home.pills.map((item, index) => {
+                const Icon = pillIcons[index] ?? AirVent
+                return (
+                  <li key={item} className="flex items-center gap-3">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-gold shadow-sm ring-1 ring-black/5">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-extrabold leading-6 text-ink">{item}</span>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </div>
@@ -93,13 +96,13 @@ export default function HomePage() {
         <div className="shell rounded-[1.75rem] bg-white px-5 py-12 md:px-10 md:py-16">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <p className="eyebrow">خدماتنا</p>
-              <h2 className="mt-5 max-w-xl text-4xl font-extrabold leading-tight text-ink md:text-5xl">نقدم في جدة حلولًا متكاملة</h2>
+              <p className="eyebrow">{home.servicesEyebrow}</p>
+              <h2 className="mt-5 max-w-xl text-4xl font-extrabold leading-tight text-ink md:text-5xl">{home.servicesTitle}</h2>
             </div>
             <div>
-              <p className="border-s border-line ps-5 text-base leading-8 text-muted">خدمات احترافية في أنظمة التكييف المركزي، بجودة عالية وأسعار تنافسية تناسب الجميع.</p>
+              <p className="border-s border-line ps-5 text-base leading-8 text-muted">{home.servicesText}</p>
               <ul className="mt-4 grid gap-2 ps-5">
-                {['تنفيذ أنظمة التكييف المركزي', 'صيانة دورية شاملة', 'دعم فني 24/7'].map((item) => (
+                {home.serviceTags.map((item) => (
                   <li key={item} className="text-sm font-extrabold text-ink">{item}</li>
                 ))}
               </ul>
@@ -114,7 +117,7 @@ export default function HomePage() {
                 <span className="flex flex-1 flex-col p-5">
                   <span className="block text-lg font-extrabold leading-7 text-ink">{service.title}</span>
                   <span className="mt-2 block flex-1 text-sm leading-7 text-muted">{service.summary}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-extrabold text-ink">التفاصيل <ArrowLeft className="size-4 text-gold" /></span>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-extrabold text-ink">{copy.actions.details} <ArrowLeft className="size-4 text-gold ltr:rotate-180" /></span>
                 </span>
               </Link>
             ))}
@@ -127,8 +130,8 @@ export default function HomePage() {
       <section className="bg-paper py-8 md:py-12">
         <div className="shell grid gap-10 rounded-[1.75rem] bg-white px-5 py-12 md:px-10 md:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <p className="eyebrow">مواصفات التنفيذ</p>
-            <h2 className="mt-5 text-3xl font-extrabold leading-snug text-ink md:text-4xl">تضمن أداءً مثاليًا ومتانة فائقة لأنظمة التكييف الخاصة بك</h2>
+            <p className="eyebrow">{home.specsEyebrow}</p>
+            <h2 className="mt-5 text-3xl font-extrabold leading-snug text-ink md:text-4xl">{home.specsTitle}</h2>
           </div>
           <div className="grid gap-4">
             {qualitySpecs.map((item) => (
@@ -144,9 +147,9 @@ export default function HomePage() {
       <section className="bg-paper py-8 md:py-12">
         <div className="shell grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <p className="eyebrow">النحاس والتمديدات</p>
-            <h2 className="mt-5 text-3xl font-extrabold leading-snug text-ink md:text-4xl">نوعية النحاس المعتمد ومواصفاته</h2>
-            <p className="mt-4 leading-8 text-muted">مجموعة متكاملة من المواصفات لضمان الأداء في أنظمة التكييف والتمديدات الكهربائية.</p>
+            <p className="eyebrow">{home.copperEyebrow}</p>
+            <h2 className="mt-5 text-3xl font-extrabold leading-snug text-ink md:text-4xl">{home.copperTitle}</h2>
+            <p className="mt-4 leading-8 text-muted">{home.copperText}</p>
             <ul className="mt-5 space-y-2">
               {copperPoints.map((point) => (
                 <li key={point} className="flex items-center gap-2 font-semibold"><Check className="size-4 text-gold" />{point}</li>
@@ -167,7 +170,7 @@ export default function HomePage() {
 
       <section className="bg-paper py-8 md:py-12">
         <div className="shell rounded-[1.75rem] bg-white px-5 py-12 md:px-10">
-          <p className="eyebrow">الجودة</p>
+          <p className="eyebrow">{home.qualityEyebrow}</p>
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {stats.map((stat, index) => (
               <StatFigure key={stat.label} value={stat.value} label={stat.label} delay={index * 90} />
@@ -178,9 +181,9 @@ export default function HomePage() {
 
       <section className="bg-paper py-8 md:py-12">
         <div className="shell">
-          <p className="eyebrow">الضمانات</p>
-          <h2 className="mt-5 text-3xl font-extrabold text-ink md:text-4xl">ضمان شامل يمتد لـ 10 سنوات</h2>
-          <p className="mt-4 max-w-3xl leading-8 text-muted">نقدم أفضل ضمان في السوق لنؤكد ثقتنا في جودة خدماتنا ونسعى دائمًا لتحقيق رضاكم التام.</p>
+          <p className="eyebrow">{home.warrantyEyebrow}</p>
+          <h2 className="mt-5 text-3xl font-extrabold text-ink md:text-4xl">{home.warrantyTitle}</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-muted">{home.warrantyText}</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {warranties.map((item) => (
               <article key={item.title} className="panel p-6">
@@ -199,13 +202,6 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <div className="mt-6 flex items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-sm ring-1 ring-black/5">
-            <p dir="ltr" className="text-3xl font-extrabold leading-none text-gold">{company.rating}</p>
-            <div className="min-w-0">
-              <RatingStars value={company.rating} label={company.rating} />
-              <p className="mt-1 text-sm font-bold leading-6 text-ink">4.9 / 5 — 98% من عملائنا يوصون بنا، و5.0 على جوجل من {company.googleReviews} تقييمًا.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -216,15 +212,15 @@ export default function HomePage() {
               <SmartImage image={photos.warehouse} alt="" className="h-full w-full object-cover" />
             </div>
             <div className="p-7">
-              <p className="eyebrow">توريد وتركيب غرف التبريد وثلاجات العرض</p>
-              <h2 className="mt-4 text-2xl font-extrabold text-ink">غرف التبريد والتجميد</h2>
-              <p className="mt-3 leading-8 text-muted">نقدم حلولاً متكاملة لغرف التبريد والتجميد بمواصفات عالمية تناسب الاحتياجات التجارية والصناعية.</p>
+              <p className="eyebrow">{home.coldKicker}</p>
+              <h2 className="mt-4 text-2xl font-extrabold text-ink">{home.coldTitle}</h2>
+              <p className="mt-3 leading-8 text-muted">{home.coldText}</p>
               <ul className="mt-4 space-y-2 text-sm text-ink">
-                {['تصميم حسب الطلب', 'أنظمة موفرة للطاقة', 'عزل حراري عالي', 'ضمان شامل'].map((item) => (
+                {home.coldItems.map((item) => (
                   <li key={item} className="flex gap-2"><Check className="mt-1 size-3.5 shrink-0 text-gold" aria-hidden="true" /><span>{item}</span></li>
                 ))}
               </ul>
-              <Link to={serviceHref('cold-rooms')} className="mt-5 inline-flex items-center gap-1 text-sm font-extrabold text-ink">تفاصيل الخدمة <ArrowLeft className="size-4 text-gold" /></Link>
+              <Link to={serviceHref('cold-rooms')} className="mt-5 inline-flex items-center gap-1 text-sm font-extrabold text-ink">{home.serviceLink} <ArrowLeft className="size-4 text-gold ltr:rotate-180" /></Link>
             </div>
           </article>
           <article className="overflow-hidden rounded-[1.5rem] bg-white">
@@ -232,14 +228,14 @@ export default function HomePage() {
               <SmartImage image={photos.retail} alt="" className="h-full w-full object-cover" />
             </div>
             <div className="p-7">
-              <h2 className="text-2xl font-extrabold text-ink">ثلاجات العرض التجارية</h2>
-              <p className="mt-3 leading-8 text-muted">تشكيلة من ثلاجات وعربات العرض المناسبة للمطاعم والمقاهي والمتاجر.</p>
+              <h2 className="text-2xl font-extrabold text-ink">{home.displayTitle}</h2>
+              <p className="mt-3 leading-8 text-muted">{home.displayText}</p>
               <ul className="mt-4 space-y-2 text-sm text-ink">
-                {['تصاميم عصرية وجذابة', 'زجاج أمان عالي الجودة', 'تبريد متطور وهادئ', 'إضاءة LED موفرة'].map((item) => (
+                {home.displayItems.map((item) => (
                   <li key={item} className="flex gap-2"><Check className="mt-1 size-3.5 shrink-0 text-gold" aria-hidden="true" /><span>{item}</span></li>
                 ))}
               </ul>
-              <Link to={serviceHref('display-refrigerators')} className="mt-5 inline-flex items-center gap-1 text-sm font-extrabold text-ink">تفاصيل الخدمة <ArrowLeft className="size-4 text-gold" /></Link>
+              <Link to={serviceHref('display-refrigerators')} className="mt-5 inline-flex items-center gap-1 text-sm font-extrabold text-ink">{home.serviceLink} <ArrowLeft className="size-4 text-gold ltr:rotate-180" /></Link>
             </div>
           </article>
         </div>
@@ -247,9 +243,9 @@ export default function HomePage() {
 
       <section className="bg-paper py-8 md:py-12">
         <div className="shell">
-          <p className="eyebrow">بصمتنا</p>
-          <h2 className="mt-5 text-3xl font-extrabold text-ink md:text-4xl">مشاريع نفخر بها في جدة والمملكة</h2>
-          <p className="mt-4 max-w-3xl leading-8 text-muted">نقدم خدمات احترافية في تصميم وتنفيذ أنظمة التبريد والتكييف لكافة البيئات التجارية والسكنية.</p>
+          <p className="eyebrow">{home.footprintEyebrow}</p>
+          <h2 className="mt-5 text-3xl font-extrabold text-ink md:text-4xl">{home.footprintTitle}</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-muted">{home.footprintText}</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {showcase.map((item) => (
               <Link key={item.title} to={item.href} className="group overflow-hidden rounded-[1.5rem] bg-white">
@@ -275,33 +271,23 @@ export default function HomePage() {
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-3xl">
-              <p className="eyebrow">المشاريع</p>
-              <h2 className="mt-5 text-3xl font-extrabold text-ink md:text-4xl">الأماكن والمشاريع التي نفخر بها</h2>
-              <p className="mt-4 leading-8 text-muted">نفتخر بخدمة عملائنا في أبرز الأحياء والمشاريع في جدة ومكة المكرمة.</p>
+              <p className="eyebrow">{home.projectsEyebrow}</p>
+              <h2 className="mt-5 text-3xl font-extrabold text-ink md:text-4xl">{home.projectsTitle}</h2>
+              <p className="mt-4 leading-8 text-muted">{home.projectsText}</p>
             </div>
-            <Link to={pages.projects} className="btn btn-ink px-5 py-3 text-sm">كل المشاريع والمناطق</Link>
+            <Link to={pages.projects} className="btn btn-ink px-5 py-3 text-sm">{copy.actions.allProjects}</Link>
           </div>
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            {serviceAreas.map((area) => (
-              <article key={area.title} className="panel p-5">
-                <h3 className="text-xl font-extrabold">{area.title}</h3>
-                <p className="text-sm font-bold text-gold">{area.subtitle}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {area.items.map((item) => (
-                    <li key={item} className="rounded-full bg-paper px-3 py-1.5 text-sm font-semibold text-ink">{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+          <div className="mt-8">
+            <ServiceAreaCards />
           </div>
         </div>
       </section>
 
       <section className="bg-paper py-8 md:py-12">
         <div className="shell">
-          <p className="eyebrow">خدمات إضافية</p>
-          <h2 className="mt-5 text-3xl font-extrabold md:text-4xl">نفتخر بثقة عملائنا</h2>
-          <p className="mt-4 max-w-3xl leading-8 text-muted">خدمات صيانة دورية وشاملة لضمان استمرارية عمل أنظمة التبريد بكفاءة عالية، إلى جانب توريد وتركيب غرف التبريد وثلاجات العرض.</p>
+          <p className="eyebrow">{home.extraEyebrow}</p>
+          <h2 className="mt-5 text-3xl font-extrabold md:text-4xl">{home.extraTitle}</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-muted">{home.extraText}</p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {extraServices.map((item) => (
               <Link key={item.title} to={item.href} className="panel p-6">
@@ -317,10 +303,10 @@ export default function HomePage() {
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">مقالات</p>
-              <h2 className="mt-5 text-3xl font-extrabold md:text-4xl">المدونة</h2>
+              <p className="eyebrow">{home.articlesEyebrow}</p>
+              <h2 className="mt-5 text-3xl font-extrabold md:text-4xl">{home.articlesTitle}</h2>
             </div>
-            <Link to={pages.blog} className="inline-flex items-center gap-1 font-bold text-gold-deep">كل المقالات <ArrowLeft className="size-4" /></Link>
+            <Link to={pages.blog} className="inline-flex items-center gap-1 font-bold text-gold-deep">{copy.actions.allArticles} <ArrowLeft className="size-4 ltr:rotate-180" /></Link>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {posts.slice(0, 3).map((post) => (
@@ -340,8 +326,8 @@ export default function HomePage() {
 
       <section className="bg-paper py-8 md:py-12">
         <div className="shell max-w-3xl">
-          <p className="eyebrow">أسئلة شائعة</p>
-          <h2 className="mt-5 text-3xl font-extrabold">إجابات على أكثر الأسئلة شيوعًا حول تركيب وصيانة المكيفات في جدة</h2>
+          <p className="eyebrow">{home.faqEyebrow}</p>
+          <h2 className="mt-5 text-3xl font-extrabold">{home.faqTitle}</h2>
           <div className="mt-6 space-y-3">
             {homeFaqs.map((item) => (
               <details key={item.q} className="group faq panel p-4 open:ring-1 open:ring-gold/25">
@@ -358,23 +344,23 @@ export default function HomePage() {
 
       <section className="bg-paper px-3 py-10 md:px-6">
         <div className="mx-auto max-w-[1240px] rounded-[1.75rem] bg-ink px-6 py-10 text-white md:px-10">
-          <h2 className="text-3xl font-extrabold">فريق الدعم الفني لدينا جاهز للإجابة على جميع استفساراتك</h2>
+          <h2 className="text-3xl font-extrabold">{home.supportTitle}</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <a href={telHref()} className="rounded-2xl bg-white/10 p-5 hover:bg-white/15">
-              <p className="text-sm ice">اتصل بنا ({company.phoneTel})</p>
+              <p className="text-sm ice">{home.callLabel.replace('{phone}', company.phoneTel)}</p>
               <p className="mt-1 text-2xl font-extrabold">{company.phoneDisplay}</p>
             </a>
             <a href={whatsappHref()} className="rounded-2xl bg-white/10 p-5 hover:bg-white/15">
-              <p className="text-sm ice">واتساب</p>
+              <p className="text-sm ice">{copy.actions.whatsapp}</p>
               <p className="mt-1 text-2xl font-extrabold">{company.whatsapp}</p>
             </a>
             <a href={`mailto:${company.email}`} className="rounded-2xl bg-white/10 p-5 hover:bg-white/15">
-              <p className="text-sm ice">البريد الإلكتروني</p>
+              <p className="text-sm ice">{home.emailLabel}</p>
               <p className="mt-1 break-all text-lg font-extrabold">{company.email}</p>
             </a>
           </div>
           <p className="mt-6 text-white/75">{company.address} — {company.addressDetail}</p>
-          <Link to={pages.contact} className="btn btn-gold mt-6">نموذج طلب عرض سعر</Link>
+          <Link to={pages.contact} className="btn btn-gold mt-6">{copy.actions.quote}</Link>
         </div>
       </section>
     </>

@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from '../components/Layout.tsx'
+import { PreferencesProvider } from '../i18n/context.tsx'
 import { pages, postHref, postHrefs, serviceHrefs } from '../content/paths.ts'
 import AboutPage from '../features/about/AboutPage.tsx'
 import BlogPage from '../features/blog/BlogPage.tsx'
@@ -22,6 +23,7 @@ function segment(path: string) {
 
 export function AppRoutes() {
   return (
+    <PreferencesProvider>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
@@ -59,6 +61,7 @@ export function AppRoutes() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </PreferencesProvider>
   )
 }
 

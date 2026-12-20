@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { SITE_URL, company } from '../content/site.ts'
+import { usePreferences } from '../i18n/context.tsx'
 
 type Crumb = { name: string; path: string }
 
@@ -40,6 +41,7 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
 }
 
 export function Seo({ title, description, path, image, type = 'website', crumbs, jsonLd }: Props) {
+  const { locale } = usePreferences()
   const absoluteImage = image ? (image.startsWith('http') ? image : `${SITE_URL}${image}`) : undefined
   if (typeof document === 'undefined') {
     headSnapshot = { title, description, path, image: absoluteImage, type, crumbs, jsonLd }
@@ -47,14 +49,14 @@ export function Seo({ title, description, path, image, type = 'website', crumbs,
   useEffect(() => {
     const url = `${SITE_URL}${path}`
     document.title = title
-    document.documentElement.lang = 'ar'
-    document.documentElement.dir = 'rtl'
+    document.documentElement.lang = locale
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
     upsertMeta('name', 'description', description)
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)
     upsertMeta('property', 'og:type', type)
     upsertMeta('property', 'og:url', url)
-    upsertMeta('property', 'og:locale', 'ar_SA')
+    upsertMeta('property', 'og:locale', locale === 'ar' ? 'ar_SA' : 'en_US')
     upsertMeta('property', 'og:site_name', company.name)
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)
@@ -97,7 +99,7 @@ export function Seo({ title, description, path, image, type = 'website', crumbs,
     return () => {
       script.remove()
     }
-  }, [title, description, path, image, type, crumbs, jsonLd])
+  }, [title, description, path, image, type, crumbs, jsonLd, locale])
 
   return null
 }

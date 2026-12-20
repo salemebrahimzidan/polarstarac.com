@@ -2,29 +2,33 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
-import { projectCategories, projects, type ProjectCategory } from '../../content/projects.ts'
+import { type ProjectCategory } from '../../content/projects.ts'
 import { photos } from '../../content/media.ts'
+import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function ProjectsPage() {
+  const copy = useCopy()
+  const { projectCategories, projects } = useLocalized()
   const [filter, setFilter] = useState<ProjectCategory | 'all'>('all')
   const visible = useMemo(
     () => projects.filter((project) => filter === 'all' || project.category === filter),
-    [filter],
+    [filter, projects],
   )
+  const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.projects.title, path: '/projects' }]
 
   return (
     <>
       <Seo
-        title="المشاريع | شركة بولار ستار للتكييف والمقاولات"
-        description="أحياء ومشاريع جدة ومكة والأبراج والفلل والمشاريع الحكومية التي تخدمها بولار ستار."
+        title={copy.projects.seoTitle}
+        description={copy.projects.seoDescription}
         path="/projects"
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'المشاريع', path: '/projects' }]}
+        crumbs={crumbs}
       />
       <PageHero
-        title="المشاريع"
-        text="أحياء ومشاريع جدة ومكة والأبراج والفلل والمشاريع الحكومية التي تخدمها بولار ستار."
+        title={copy.projects.title}
+        text={copy.projects.lead}
         image={photos.tower}
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'المشاريع', path: '/projects' }]}
+        crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-20">
         <div className="shell">
@@ -46,7 +50,7 @@ export default function ProjectsPage() {
               <span className="flex items-center justify-between gap-4 px-5 py-4">
                 <span className="font-extrabold text-ink">{project.name}</span>
                 <span className="flex shrink-0 items-center gap-3">
-                  {project.slug ? <span className="text-xs font-bold text-gold-deep">تفاصيل</span> : null}
+                  {project.slug ? <span className="text-xs font-bold text-gold-deep">{copy.actions.details}</span> : null}
                   <span className="text-sm font-bold text-gold">{project.area}</span>
                 </span>
               </span>

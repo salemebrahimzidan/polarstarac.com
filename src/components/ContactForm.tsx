@@ -1,10 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { company, whatsappHref } from '../content/site.ts'
+import { whatsappHref } from '../content/site.ts'
+import { useCopy, useLocalized } from '../i18n/context.tsx'
 import { ServiceSelect } from './ServiceSelect.tsx'
 
 type Props = { presetService?: string }
 
 export function ContactForm({ presetService = '' }: Props) {
+  const copy = useCopy()
+  const { company } = useLocalized()
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const [pickedService, setPickedService] = useState<string | null>(null)
@@ -27,17 +30,17 @@ export function ContactForm({ presetService = '' }: Props) {
     const service = String(data.get('service') ?? '').trim()
     const message = String(data.get('message') ?? '').trim()
     if (name.length < 2 || phone.length < 9) {
-      setError('أدخل الاسم ورقم الجوال لنجهّز رسالة واتساب.')
+      setError(copy.form.error)
       return
     }
     const text = [
-      'طلب من موقع بولار ستار',
-      `الاسم: ${name}`,
-      `الجوال: ${phone}`,
-      email ? `البريد: ${email}` : '',
-      city ? `المدينة: ${city}` : '',
-      service ? `الخدمة: ${service}` : '',
-      message ? `التفاصيل: ${message}` : '',
+      copy.form.intro,
+      `${copy.form.nameLine}: ${name}`,
+      `${copy.form.phoneLine}: ${phone}`,
+      email ? `${copy.form.emailLine}: ${email}` : '',
+      city ? `${copy.form.cityLine}: ${city}` : '',
+      service ? `${copy.form.serviceLine}: ${service}` : '',
+      message ? `${copy.form.detailsLine}: ${message}` : '',
     ]
       .filter(Boolean)
       .join('\n')
@@ -49,41 +52,41 @@ export function ContactForm({ presetService = '' }: Props) {
   return (
     <form onSubmit={onSubmit} className="panel grid gap-4 border-t-4 border-t-gold p-6 md:p-8">
       <div>
-        <h2 className="text-2xl font-extrabold text-ink">اطلب عرض سعر</h2>
+        <h2 className="text-2xl font-extrabold text-ink">{copy.form.title}</h2>
         <p className="mt-2 text-sm leading-7 text-muted">
-          يجهّز النموذج رسالة واتساب إلى {company.phoneDisplay}. لا يُحفظ الطلب في قاعدة بيانات.
+          {copy.form.note.replace('{phone}', company.phoneDisplay)}
         </p>
       </div>
       <label className="grid gap-1 text-sm font-semibold">
-        الاسم
+        {copy.form.name}
         <input name="name" required autoComplete="name" className="field" />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1 text-sm font-semibold">
-          الجوال
+          {copy.form.phone}
           <input name="phone" required inputMode="tel" autoComplete="tel" className="field" placeholder="05xxxxxxxx" />
         </label>
         <label className="grid gap-1 text-sm font-semibold">
-          البريد
+          {copy.form.email}
           <input name="email" type="email" autoComplete="email" className="field" />
         </label>
       </div>
       <label className="grid gap-1 text-sm font-semibold">
-        المدينة
-        <input name="city" className="field" placeholder="جدة أو مكة" />
+        {copy.form.city}
+        <input name="city" className="field" placeholder={copy.form.cityHint} />
       </label>
       <div className="grid gap-1 text-sm font-semibold">
-        الخدمة
+        {copy.form.service}
         <ServiceSelect value={service} onChange={setPickedService} />
       </div>
       <label className="grid gap-1 text-sm font-semibold">
-        تفاصيل الطلب
+        {copy.form.message}
         <textarea name="message" rows={4} className="field resize-y" />
       </label>
       {error ? <p className="text-sm font-semibold text-red-700">{error}</p> : null}
-      {sent ? <p className="text-sm font-semibold text-emerald-700">تم تجهيز الرسالة في واتساب. أكمل الإرسال من التطبيق.</p> : null}
+      {sent ? <p className="text-sm font-semibold text-emerald-700">{copy.form.sent}</p> : null}
       <button type="submit" className="btn btn-gold">
-        إرسال عبر واتساب
+        {copy.form.send}
       </button>
     </form>
   )

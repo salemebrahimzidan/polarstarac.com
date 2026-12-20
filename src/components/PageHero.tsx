@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SmartImage } from './SmartImage.tsx'
 import type { PictureSource } from '../content/media.ts'
+import { useCopy } from '../i18n/context.tsx'
 
 type Crumb = { name: string; path: string }
 
@@ -17,6 +18,7 @@ export function PageHero({
   image: PictureSource
   crumbs: Crumb[]
 }) {
+  const copy = useCopy()
   return (
     <section className="bg-paper px-3 pt-2 md:px-6">
       <div className="relative mx-auto min-h-[18rem] max-w-[1240px] overflow-hidden rounded-[1.75rem] bg-ink text-white md:min-h-[22rem]">
@@ -24,7 +26,7 @@ export function PageHero({
         <div className="hero-shade-page absolute inset-0" />
         <div className="relative px-5 py-12 md:px-10 md:py-16">
           <div className="max-w-3xl border-s-2 border-gold ps-5 md:ps-7">
-            <nav aria-label="مسار التنقل" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-white/75">
+            <nav aria-label={copy.crumbs} className="mb-5 flex flex-wrap items-center gap-2 text-sm text-white/75">
               {crumbs.map((crumb, index) => (
                 <span key={crumb.path} className="flex items-center gap-2">
                   {index > 0 ? <span aria-hidden="true">/</span> : null}

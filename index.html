@@ -7,6 +7,10 @@
     <script>
       try {
         if (localStorage.getItem('polarstar-theme') === 'light') document.documentElement.classList.remove('dark')
+        if (localStorage.getItem('polarstar-locale') === 'en') {
+          document.documentElement.lang = 'en'
+          document.documentElement.dir = 'ltr'
+        }
       } catch (e) {}
     </script>
     <meta name="description" content="شركة بولار ستار للتكييف والمقاولات: تكييف مركزي وأنظمة VRF وVRV والدكت في جدة ومكة." />
