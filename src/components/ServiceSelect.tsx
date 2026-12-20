@@ -1,13 +1,8 @@
 import { Check, ChevronDown } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { services } from '../content/services.ts'
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useCopy, useLocalized } from '../i18n/context.tsx'
 
 type Option = { value: string; label: string }
-
-const options: Option[] = [
-  { value: '', label: 'اختر الخدمة' },
-  ...services.map((service) => ({ value: service.title, label: service.menu })),
-]
 
 type Props = {
   value: string
@@ -15,6 +10,12 @@ type Props = {
 }
 
 export function ServiceSelect({ value, onChange }: Props) {
+  const copy = useCopy()
+  const { services } = useLocalized()
+  const options = useMemo<Option[]>(() => [
+    { value: '', label: copy.form.choose },
+    ...services.map((service) => ({ value: service.title, label: service.menu })),
+  ], [copy.form.choose, services])
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const rootRef = useRef<HTMLDivElement>(null)

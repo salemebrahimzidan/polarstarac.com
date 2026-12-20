@@ -13,8 +13,8 @@ function Badge({ className, children }: IconProps & { children: ReactNode }) {
 export function FacebookIcon({ className }: IconProps) {
   return (
     <Badge className={className}>
-      <rect width="24" height="24" rx="6" fill="#1877F2" />
-      <path fill="#fff" d="M13.6 19v-5.6h1.9l.3-2.2h-2.2V9.7c0-.6.2-1.1 1.1-1.1h1.2V6.6c-.2 0-.9-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.6H8.8v2.2h2.3V19h2.5z" />
+      <circle cx="12" cy="12" r="12" fill="#1877F2" />
+      <path fill="#fff" d="M13.7 19.2v-6.1h2.05l.31-2.38H13.7V9.2c0-.69.19-1.16 1.18-1.16H16.2V5.86c-.23-.03-.99-.1-1.88-.1-1.86 0-3.14 1.14-3.14 3.23v1.8H9.1v2.38h2.08v6.03h2.52z" />
     </Badge>
   )
 }
@@ -22,11 +22,10 @@ export function FacebookIcon({ className }: IconProps) {
 export function SnapchatIcon({ className }: IconProps) {
   return (
     <Badge className={className}>
-      <rect width="24" height="24" rx="6" fill="#FFFC00" />
+      <circle cx="12" cy="12" r="12" fill="#FFFC00" />
       <path
         fill="#111"
-        fillRule="evenodd"
-        d="M12 4.4c-2.3 0-3.9 1.7-3.9 4v1.2c-.5.1-.9.2-1.2 0-.4-.2-.7.2-.4.6.4.6 1 .9 1.5 1.1-.3.8-1 1.5-2 2-.4.2-.3.7.1.8.9.3 1.6.4 2.1.3.4 1.1 1.5 2 4 2s3.6-.9 4-2c.5.1 1.2 0 2.1-.3.4-.1.5-.6.1-.8-1-.5-1.7-1.2-2-2 .5-.2 1.1-.5 1.5-1.1.3-.4 0-.8-.4-.6-.3.2-.7.1-1.2 0V8.4c0-2.3-1.6-4-3.9-4zm-1.5 4.6a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4zm3 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z"
+        d="M12 5.15c-2.18 0-3.72 1.62-3.72 3.86v.78c-.42.08-.86.05-1.18-.12-.28-.15-.58.16-.4.46.4.66 1.02 1.02 1.58 1.22-.28.7-.9 1.32-1.86 1.78-.32.16-.24.58.1.66.78.2 1.42.28 1.9.2.28.86 1.28 1.7 3.58 1.7s3.3-.84 3.58-1.7c.48.08 1.12 0 1.9-.2.34-.08.42-.5.1-.66-.96-.46-1.58-1.08-1.86-1.78.56-.2 1.18-.56 1.58-1.22.18-.3-.12-.61-.4-.46-.32.17-.76.2-1.18.12v-.78c0-2.24-1.54-3.86-3.72-3.86z"
       />
     </Badge>
   )
@@ -38,25 +37,25 @@ export function InstagramIcon({ className }: IconProps) {
       <defs>
         <radialGradient id="instagram-brand" cx="30%" cy="107%" r="140%">
           <stop offset="0%" stopColor="#f9ce34" />
-          <stop offset="40%" stopColor="#ee2a7b" />
+          <stop offset="45%" stopColor="#ee2a7b" />
           <stop offset="100%" stopColor="#6228d7" />
         </radialGradient>
       </defs>
-      <rect width="24" height="24" rx="6" fill="url(#instagram-brand)" />
-      <rect x="6.3" y="6.3" width="11.4" height="11.4" rx="3.2" fill="none" stroke="#fff" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="2.5" fill="none" stroke="#fff" strokeWidth="1.5" />
-      <circle cx="16.1" cy="8.1" r="0.85" fill="#fff" />
+      <circle cx="12" cy="12" r="12" fill="url(#instagram-brand)" />
+      <rect x="6.4" y="6.4" width="11.2" height="11.2" rx="3.3" fill="none" stroke="#fff" strokeWidth="1.55" />
+      <circle cx="12" cy="12" r="2.55" fill="none" stroke="#fff" strokeWidth="1.55" />
+      <circle cx="16.05" cy="8.05" r="0.85" fill="#fff" />
     </Badge>
   )
 }
 
 export function TiktokIcon({ className }: IconProps) {
-  const note = 'M15.2 5c.4 1.6 1.4 2.9 2.8 3.5v2c-1 0-1.9-.3-2.7-.9v4.6a4.5 4.5 0 1 1-4.5-4.5c.2 0 .5 0 .7.1v2.1a2.4 2.4 0 1 0 1.7 2.3V5h2z'
+  const note = 'M14.85 5.2c.38 1.55 1.38 2.78 2.78 3.38v1.92c-.96-.02-1.86-.32-2.62-.86v4.55a4.28 4.28 0 1 1-4.28-4.28c.22 0 .44.02.66.06v2.05a2.28 2.28 0 1 0 1.62 2.17V5.2h2z'
   return (
     <Badge className={className}>
-      <rect width="24" height="24" rx="6" fill="#111" />
-      <path fill="#25F4EE" d={note} transform="translate(-0.45 -0.25)" />
-      <path fill="#FE2C55" d={note} transform="translate(0.45 0.25)" />
+      <circle cx="12" cy="12" r="12" fill="#111111" />
+      <path fill="#25F4EE" d={note} transform="translate(-0.4 -0.22)" />
+      <path fill="#FE2C55" d={note} transform="translate(0.4 0.22)" />
       <path fill="#fff" d={note} />
     </Badge>
   )
@@ -65,8 +64,8 @@ export function TiktokIcon({ className }: IconProps) {
 export function LinkedinIcon({ className }: IconProps) {
   return (
     <Badge className={className}>
-      <rect width="24" height="24" rx="4" fill="#0A66C2" />
-      <path fill="#fff" d="M7.1 9.5H4.9V17h2.2V9.5zM6 5.5a1.3 1.3 0 1 0 .1 2.6A1.3 1.3 0 0 0 6 5.5zM19.1 17h-2.2v-3.9c0-1.1-.4-1.8-1.4-1.8-.7 0-1.2.5-1.4 1-.1.2-.1.5-.1.8V17H11.8s0-6.6 0-7.5h2.2v1.1c.3-.5 1-1.3 2.4-1.3 1.8 0 3 1.2 3 3.7V17z" />
+      <circle cx="12" cy="12" r="12" fill="#0A66C2" />
+      <path fill="#fff" d="M8.05 10.05H6.15V17.4h1.9v-7.35zM7.1 6.7a1.12 1.12 0 1 0 .02 2.24A1.12 1.12 0 0 0 7.1 6.7zM17.85 17.4h-1.9v-3.58c0-1.02-.36-1.72-1.28-1.72-.7 0-1.12.47-1.3.92-.07.16-.08.4-.08.63v3.75h-1.9s.02-6.08 0-7.35h1.9v1.04c.25-.39.98-1.2 2.38-1.2 1.74 0 3.18 1.14 3.18 3.58V17.4z" />
     </Badge>
   )
 }
@@ -74,8 +73,8 @@ export function LinkedinIcon({ className }: IconProps) {
 export function YoutubeIcon({ className }: IconProps) {
   return (
     <Badge className={className}>
-      <rect x="1.2" y="5.6" width="21.6" height="12.8" rx="3.2" fill="#FF0033" />
-      <path fill="#fff" d="M10.1 9.2v5.6l5.1-2.8-5.1-2.8z" />
+      <circle cx="12" cy="12" r="12" fill="#FF0033" />
+      <path fill="#fff" d="M10.15 8.55v6.9l5.7-3.45-5.7-3.45z" />
     </Badge>
   )
 }
@@ -83,8 +82,8 @@ export function YoutubeIcon({ className }: IconProps) {
 export function TwitterIcon({ className }: IconProps) {
   return (
     <Badge className={className}>
-      <rect width="24" height="24" rx="6" fill="#000" stroke="#fff" strokeWidth="1" />
-      <path fill="#fff" d="M16.2 5.4h1.8l-4 4.5 4.7 6.2h-3.6l-2.8-3.7-3.2 3.7H7.3l4.3-4.9L7 5.4h3.7l2.5 3.4 3-3.4zm-.6 9.6h1L8.6 6.3H7.6l8 8.7z" />
+      <circle cx="12" cy="12" r="12" fill="#111111" />
+      <path fill="#fff" d="M16.05 6.35h1.62l-3.54 4.05 4.16 5.5h-3.26l-2.55-3.34-2.92 3.34H7.94l3.78-4.32-4-5.23h3.34l2.3 3.05 2.69-3.05zm-.57 8.7h.9L9.58 7.28h-.96l6.86 7.77z" />
     </Badge>
   )
 }

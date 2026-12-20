@@ -70,7 +70,7 @@ function applyTheme(theme: Theme) {
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>('ar')
-  const [theme, setTheme] = useState<Theme>('light')
+  const [theme, setTheme] = useState<Theme>('dark')
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -78,6 +78,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     const savedTheme = localStorage.getItem('polarstar-theme')
     if (savedLocale === 'en' || savedLocale === 'ar') setLocale(savedLocale)
     if (savedTheme === 'dark' || savedTheme === 'light') setTheme(savedTheme)
+    else setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light')
     setReady(true)
   }, [])
 

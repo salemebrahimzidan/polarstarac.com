@@ -4,31 +4,35 @@ import { pages } from '../../content/paths.ts'
 import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { WhatsAppIcon } from '../../components/SocialIcons.tsx'
-import { company, mailHref, telHref, whatsappHref } from '../../content/site.ts'
+import { mailHref, telHref, whatsappHref } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
-
-const cards = [
-  { icon: Phone, title: `اتصل بنا (${company.phoneTel})`, value: company.phoneDisplay, href: telHref() },
-  { icon: WhatsAppIcon, title: 'واتساب', value: company.whatsapp, href: whatsappHref() },
-  { icon: Mail, title: 'البريد الرسمي للشركة', value: company.email, href: mailHref() },
-  { icon: MapPin, title: 'المقر الرئيسي', value: `${company.address} — ${company.addressDetail}`, href: company.maps },
-]
+import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function ContactPage() {
+  const copy = useCopy()
+  const { company } = useLocalized()
+  const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.contact.title, path: pages.contact }]
+  const cards = [
+    { icon: Phone, title: copy.contact.call.replace('{phone}', company.phoneTel), value: company.phoneDisplay, href: telHref() },
+    { icon: WhatsAppIcon, title: copy.actions.whatsapp, value: company.whatsapp, href: whatsappHref() },
+    { icon: Mail, title: copy.contact.mail, value: company.email, href: mailHref() },
+    { icon: MapPin, title: copy.contact.hq, value: `${company.address} — ${company.addressDetail}`, href: company.maps },
+  ]
+
   return (
     <>
       <Seo
-        title="تواصل معنا - شركة بولار ستار للتكييف والمقاولات"
-        description="تواصل مع بولار ستار في جدة عبر الهاتف أو واتساب أو البريد لطلب استشارة أو عرض سعر."
+        title={copy.contact.seoTitle}
+        description={copy.contact.seoDescription}
         path={pages.contact}
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'تواصل معنا', path: pages.contact }]}
+        crumbs={crumbs}
       />
       <PageHero
-        eyebrow="GET IN TOUCH"
-        title="تواصل معنا"
-        text="فريقنا جاهز للإجابة على استفساراتك وتقديم الاستشارة الفنية. سواء كنت تخطط لمشروع جديد أو تحتاج استشارة، نحن هنا."
+        eyebrow={copy.contact.eyebrow}
+        title={copy.contact.title}
+        text={copy.contact.lead}
         image={photos.office}
-        crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'تواصل معنا', path: pages.contact }]}
+        crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-20">
         <div className="shell grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { company } from '../content/site.ts'
+import { useLocalized } from '../i18n/context.tsx'
 
 export function Logo({ light = false }: { light?: boolean }) {
+  const { company } = useLocalized()
   return (
     <Link to="/" className="flex min-w-0 items-center gap-3">
       <img

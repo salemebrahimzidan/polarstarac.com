@@ -507,6 +507,35 @@ html.dark ::selection {
   background-image: linear-gradient(to left, var(--color-hero-from), var(--color-hero-via-page), transparent);
 }
 
+.area-tabs {
+  scrollbar-width: none;
+}
+
+.area-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.area-panel {
+  animation: area-in 0.35s ease;
+}
+
+@keyframes area-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area-panel {
+    animation: none;
+  }
+}
+
 .hero-copy {
   max-width: 40rem;
 }
@@ -567,14 +596,32 @@ html.dark ::selection {
 }
 
 @media (max-width: 639px) {
+  .nav-shell {
+    width: min(1152px, calc(100% - 1.25rem));
+  }
+
   .nav-brand {
-    font-size: 0.8rem;
-    line-height: 1.15rem;
-    white-space: normal;
+    font-size: 0.95rem;
+    line-height: 1.2rem;
+    white-space: nowrap;
   }
 
   .nav-brand-en {
     display: none;
+  }
+
+  .nav-logo-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .nav-icon {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+
+  .nav-menu {
+    padding: 0.4rem;
   }
 }
 
@@ -597,6 +644,10 @@ html.dark ::selection {
 .nav-shell {
   width: min(1152px, calc(100% - 2rem));
   margin-inline: auto;
+}
+
+.nav-actions {
+  flex-shrink: 0;
 }
 
 .nav-link {
@@ -715,6 +766,41 @@ html.dark ::selection {
   border: 1px solid var(--color-line);
   background: var(--color-card);
   box-shadow: var(--shadow-dropdown);
+}
+
+.nav-lang-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  z-index: 80;
+  min-width: 9.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--color-card);
+  box-shadow: var(--shadow-dropdown);
+  padding: 0.3rem;
+}
+
+.nav-lang-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: start;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-lang-option:hover,
+.nav-lang-option.is-active {
+  background: var(--color-accent-muted);
+  color: var(--color-gold);
 }
 
 .theme-sun {

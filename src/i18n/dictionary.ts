@@ -30,6 +30,8 @@ export type Copy = {
     openMenu: string
     closeMenu: string
     language: string
+    arabic: string
+    english: string
     themeLight: string
     themeDark: string
     map: string
@@ -218,6 +220,13 @@ export type Copy = {
     alt: string
   }
   crumbs: string
+  footer: {
+    blurb: string
+    google: string
+    rights: string
+    areas: string
+    sites: string
+  }
 }
 
 export const copy: Record<Locale, Copy> = {
@@ -249,7 +258,9 @@ export const copy: Record<Locale, Copy> = {
       quote: 'نموذج طلب عرض سعر',
       openMenu: 'فتح القائمة',
       closeMenu: 'إغلاق القائمة',
-      language: 'English',
+      language: 'اللغة',
+      arabic: 'العربية',
+      english: 'English',
       themeLight: 'الوضع الفاتح',
       themeDark: 'الوضع الداكن',
       map: 'الخريطة',
@@ -279,7 +290,7 @@ export const copy: Record<Locale, Copy> = {
       message: 'تفاصيل الطلب',
       error: 'أدخل الاسم ورقم الجوال لنجهّز رسالة واتساب.',
       send: 'إرسال عبر واتساب',
-      sent: 'تم تجهيز الرسالة',
+      sent: 'تم تجهيز الرسالة في واتساب. أكمل الإرسال من التطبيق.',
       intro: 'طلب من موقع بولار ستار',
       nameLine: 'الاسم',
       phoneLine: 'الجوال',
@@ -438,6 +449,13 @@ export const copy: Record<Locale, Copy> = {
       alt: 'شعار شريك منشور في موقع بولار ستار',
     },
     crumbs: 'مسار التنقل',
+    footer: {
+      blurb: 'تصميم وتوريد وتنفيذ أنظمة التكييف المركزي والدكت وأنظمة VRF للفلل والمشاريع التجارية في جدة ومكة، بضمان 10 سنوات على الأعمال المنفذة.',
+      google: '5.0 على جوجل — {reviews} تقييم',
+      rights: 'جميع الحقوق محفوظة © {year} {name}',
+      areas: 'تصنيف المشاريع',
+      sites: '{count} موقع',
+    },
   },
   en: {
     brand: 'Polar Star',
@@ -467,7 +485,9 @@ export const copy: Record<Locale, Copy> = {
       quote: 'Request a quote',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
-      language: 'العربية',
+      language: 'Language',
+      arabic: 'العربية',
+      english: 'English',
       themeLight: 'Light mode',
       themeDark: 'Dark mode',
       map: 'Map',
@@ -497,7 +517,7 @@ export const copy: Record<Locale, Copy> = {
       message: 'Request details',
       error: 'Enter your name and mobile number so we can prepare the WhatsApp message.',
       send: 'Send via WhatsApp',
-      sent: 'Message ready',
+      sent: 'The WhatsApp message is ready. Finish sending it in the app.',
       intro: 'Request from the Polar Star website',
       nameLine: 'Name',
       phoneLine: 'Mobile',
@@ -656,5 +676,12 @@ export const copy: Record<Locale, Copy> = {
       alt: 'Partner logo published on the Polar Star website',
     },
     crumbs: 'Breadcrumb',
+    footer: {
+      blurb: 'Design, supply, and installation of central air conditioning, ductwork, and VRF for villas and commercial projects in Jeddah and Makkah, with a 10-year warranty on completed work.',
+      google: '5.0 on Google — {reviews} reviews',
+      rights: 'All rights reserved © {year} {name}',
+      areas: 'Project categories',
+      sites: '{count} sites',
+    },
   },
 }
