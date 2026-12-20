@@ -1,12 +1,13 @@
-import { AirVent, ArrowLeft, Check, ChevronDown, Clock, Layers, Sparkles, Users } from 'lucide-react'
+import { AirVent, ArrowLeft, Check, ChevronDown, Clock, FileText, Layers, Mail, Phone, Sparkles, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PartnerStrip } from './PartnerStrip.tsx'
 import { ServiceAreaCards } from '../../components/ServiceAreaCards.tsx'
 import { SmartImage } from '../../components/SmartImage.tsx'
 import { Seo, organizationSchema } from '../../components/Seo.tsx'
+import { WhatsAppIcon } from '../../components/SocialIcons.tsx'
 import { StatFigure } from '../../components/StatFigure.tsx'
 import { pages, postHref, serviceHref } from '../../content/paths.ts'
-import { telHref, whatsappHref } from '../../content/site.ts'
+import { mailHref, telHref, whatsappHref } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
@@ -345,22 +346,25 @@ export default function HomePage() {
       <section className="bg-paper px-3 py-10 md:px-6">
         <div className="mx-auto max-w-[1240px] rounded-[1.75rem] bg-ink px-6 py-10 text-white md:px-10">
           <h2 className="text-3xl font-extrabold">{home.supportTitle}</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <a href={telHref()} className="rounded-2xl bg-white/10 p-5 hover:bg-white/15">
-              <p className="text-sm ice">{home.callLabel.replace('{phone}', company.phoneTel)}</p>
-              <p className="mt-1 text-2xl font-extrabold">{company.phoneDisplay}</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <a href={telHref()} className="btn btn-gold w-full">
+              <Phone className="size-4" aria-hidden="true" />
+              {copy.actions.callNow}
             </a>
-            <a href={whatsappHref()} className="rounded-2xl bg-white/10 p-5 hover:bg-white/15">
-              <p className="text-sm ice">{copy.actions.whatsapp}</p>
-              <p className="mt-1 text-2xl font-extrabold">{company.whatsapp}</p>
+            <a href={whatsappHref()} className="btn btn-line w-full" target="_blank" rel="noreferrer">
+              <WhatsAppIcon className="size-4" />
+              {copy.actions.sendMessage}
             </a>
-            <a href={`mailto:${company.email}`} className="rounded-2xl bg-white/10 p-5 hover:bg-white/15">
-              <p className="text-sm ice">{home.emailLabel}</p>
-              <p className="mt-1 break-all text-lg font-extrabold">{company.email}</p>
+            <a href={mailHref()} className="btn btn-line w-full">
+              <Mail className="size-4" aria-hidden="true" />
+              {copy.actions.sendEmail}
             </a>
+            <Link to={pages.contact} className="btn btn-line w-full">
+              <FileText className="size-4" aria-hidden="true" />
+              {copy.actions.quote}
+            </Link>
           </div>
           <p className="mt-6 text-white/75">{company.address} — {company.addressDetail}</p>
-          <Link to={pages.contact} className="btn btn-gold mt-6">{copy.actions.quote}</Link>
         </div>
       </section>
     </>

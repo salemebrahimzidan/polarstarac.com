@@ -13,8 +13,8 @@ export default function ContactPage() {
   const { company } = useLocalized()
   const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.contact.title, path: pages.contact }]
   const cards = [
-    { icon: Phone, title: copy.contact.call.replace('{phone}', company.phoneTel), value: company.phoneDisplay, href: telHref() },
-    { icon: WhatsAppIcon, title: copy.actions.whatsapp, value: company.whatsapp, href: whatsappHref() },
+    { icon: Phone, title: copy.actions.callNow, value: undefined, href: telHref() },
+    { icon: WhatsAppIcon, title: copy.actions.sendMessage, value: undefined, href: whatsappHref() },
     { icon: Mail, title: copy.contact.mail, value: company.email, href: mailHref() },
     { icon: MapPin, title: copy.contact.hq, value: `${company.address} — ${company.addressDetail}`, href: company.maps },
   ]
@@ -38,11 +38,11 @@ export default function ContactPage() {
         <div className="shell grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="grid gap-3">
           {cards.map((card) => (
-            <a key={card.title} href={card.href} target={card.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex gap-4 rounded-[1.2rem] bg-white p-5 ring-1 ring-black/5">
+            <a key={card.title} href={card.href} target={card.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex items-center gap-4 rounded-[1.2rem] bg-white p-5 ring-1 ring-black/5">
               <card.icon className="size-6 shrink-0 text-gold" />
               <span>
-                <span className="block text-sm font-bold text-muted">{card.title}</span>
-                <span className="mt-1 block font-extrabold text-ink">{card.value}</span>
+                <span className={`block ${card.value ? 'text-sm font-bold text-muted' : 'font-extrabold text-ink'}`}>{card.title}</span>
+                {card.value ? <span className="mt-1 block font-extrabold text-ink">{card.value}</span> : null}
               </span>
             </a>
           ))}

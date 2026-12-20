@@ -21,7 +21,10 @@ export type Copy = {
   actions: {
     contact: string
     call: string
+    callNow: string
     whatsapp: string
+    sendMessage: string
+    sendEmail: string
     details: string
     allArticles: string
     allProjects: string
@@ -250,12 +253,15 @@ export const copy: Record<Locale, Copy> = {
     actions: {
       contact: 'تواصل معنا',
       call: 'اتصال',
+      callNow: 'اتصل الآن',
       whatsapp: 'واتساب',
+      sendMessage: 'أرسل رسالة',
+      sendEmail: 'أرسل بريداً',
       details: 'التفاصيل',
       allArticles: 'كل المقالات',
       allProjects: 'كل المشاريع والمناطق',
       allServices: 'كل الخدمات',
-      quote: 'نموذج طلب عرض سعر',
+      quote: 'اطلب عرض سعر',
       openMenu: 'فتح القائمة',
       closeMenu: 'إغلاق القائمة',
       language: 'اللغة',
@@ -477,7 +483,10 @@ export const copy: Record<Locale, Copy> = {
     actions: {
       contact: 'Contact us',
       call: 'Call',
+      callNow: 'Call now',
       whatsapp: 'WhatsApp',
+      sendMessage: 'Send message',
+      sendEmail: 'Send email',
       details: 'Details',
       allArticles: 'All articles',
       allProjects: 'All projects and areas',
