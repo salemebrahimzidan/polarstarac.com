@@ -22,7 +22,7 @@ export default function AboutPage() {
         eyebrow={company.english}
         title={copy.about.title}
         text={about.lead}
-        image={photos.engineering}
+        image={photos.technician}
         crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-24">

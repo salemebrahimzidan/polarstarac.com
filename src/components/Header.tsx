@@ -67,7 +67,11 @@ function LanguageMenu() {
         <Languages className="size-4" strokeWidth={1.75} />
       </button>
       {open ? (
-        <div className="nav-lang-menu" role="menu" aria-label={copy.actions.language}>
+        <div
+          className="absolute end-0 top-[calc(100%+0.5rem)] z-[80] min-w-40 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-line bg-card p-1 shadow-lg"
+          role="menu"
+          aria-label={copy.actions.language}
+        >
           {options.map((option) => {
             const selected = option.id === locale
             return (
@@ -76,14 +80,16 @@ function LanguageMenu() {
                 type="button"
                 role="menuitemradio"
                 aria-checked={selected}
-                className={`nav-lang-option${selected ? ' is-active' : ''}`}
+                className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-start text-sm font-semibold transition ${
+                  selected ? 'bg-gold/10 text-gold' : 'text-muted hover:bg-gold/10 hover:text-gold'
+                }`}
                 onClick={() => {
                   setLocale(option.id)
                   setOpen(false)
                 }}
               >
                 <span>{option.label}</span>
-                {selected ? <Check className="size-3.5" strokeWidth={2.25} aria-hidden="true" /> : null}
+                {selected ? <Check className="size-3.5 shrink-0" strokeWidth={2.25} aria-hidden="true" /> : null}
               </button>
             )
           })}
@@ -96,7 +102,7 @@ function LanguageMenu() {
 function HeaderLogo() {
   const { company } = useLocalized()
   return (
-    <Link to="/" className="flex min-w-0 items-center gap-2.5">
+    <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
       <img
         src="/logo.png"
         alt=""
@@ -104,7 +110,7 @@ function HeaderLogo() {
         height={520}
         className="nav-logo-icon"
       />
-      <span className="min-w-0">
+      <span className="nav-brand-text">
         <span className="nav-brand block xl:hidden">{company.short}</span>
         <span className="nav-brand hidden xl:block">{company.name}</span>
         <span className="nav-brand-en">{company.english}</span>
@@ -144,7 +150,7 @@ export function Header() {
   return (
     <>
     <header ref={headerRef} className="site-header fixed top-0 z-50 w-full">
-      <div className="nav-shell relative flex h-16 items-center justify-between gap-2 sm:gap-3">
+      <div className="nav-shell relative flex h-16 items-center justify-between gap-1.5 min-[360px]:gap-2 sm:gap-3">
         <HeaderLogo />
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center xl:flex" aria-label={copy.nav.main}>
           <NavLink to="/" end className={({ isActive }) => navClass(isActive)}>{copy.nav.home}</NavLink>
@@ -171,7 +177,7 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="nav-actions flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="nav-actions flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2">
           <a href={whatsappHref(copy.home.whatsapp)} className="nav-cta hidden sm:inline-flex">
             {copy.actions.contact}
           </a>

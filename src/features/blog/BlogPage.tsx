@@ -19,7 +19,7 @@ export default function BlogPage() {
         path={pages.blog}
         crumbs={crumbs}
       />
-      <PageHero title={copy.blog.title} text={copy.blog.lead} image={photos.engineering} crumbs={crumbs} />
+      <PageHero title={copy.blog.title} text={copy.blog.lead} image={photos.interior} crumbs={crumbs} />
       <section className="bg-paper py-16 md:py-20">
         <div className="shell grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
