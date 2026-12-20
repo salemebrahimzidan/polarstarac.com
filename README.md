@@ -24,8 +24,8 @@ npm run preview
 - المشاريع: `src/content/projects.ts`
 - روابط الصفحات المطابقة للموقع السابق: `src/content/paths.ts`
 - الصور المحلية: `public/images/` وتُربَط من `src/content/media.ts`
-- صفحات كل قسم: `src/features/`
-- المكوّنات المشتركة: `src/components/`
+- صفحات كل قسم: `src/pages/`
+- المكوّنات المشتركة: `src/components/` و `src/ui/`
 - تعريف المسارات: `src/app/App.tsx`
 
 ## النشر على Vercel
