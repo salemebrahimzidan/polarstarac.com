@@ -1,12 +1,21 @@
 import { useState, type FormEvent } from 'react'
 import { company, whatsappHref } from '../content/site.ts'
-import { services } from '../content/services.ts'
+import { ServiceSelect } from './ServiceSelect.tsx'
 
 type Props = { presetService?: string }
 
 export function ContactForm({ presetService = '' }: Props) {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
+  const [pickedService, setPickedService] = useState<string | null>(null)
+  const [syncedPreset, setSyncedPreset] = useState(presetService)
+
+  if (presetService !== syncedPreset) {
+    setSyncedPreset(presetService)
+    setPickedService(null)
+  }
+
+  const service = pickedService ?? presetService
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -59,22 +68,13 @@ export function ContactForm({ presetService = '' }: Props) {
           <input name="email" type="email" autoComplete="email" className="field" />
         </label>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1 text-sm font-semibold">
-          المدينة
-          <input name="city" className="field" placeholder="جدة أو مكة" />
-        </label>
-        <label className="grid gap-1 text-sm font-semibold">
-          الخدمة
-          <select name="service" defaultValue={presetService} className="field">
-            <option value="">اختر الخدمة</option>
-            {services.map((service) => (
-              <option key={service.slug} value={service.title}>
-                {service.menu}
-              </option>
-            ))}
-          </select>
-        </label>
+      <label className="grid gap-1 text-sm font-semibold">
+        المدينة
+        <input name="city" className="field" placeholder="جدة أو مكة" />
+      </label>
+      <div className="grid gap-1 text-sm font-semibold">
+        الخدمة
+        <ServiceSelect value={service} onChange={setPickedService} />
       </div>
       <label className="grid gap-1 text-sm font-semibold">
         تفاصيل الطلب

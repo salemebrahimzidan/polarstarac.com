@@ -58,14 +58,15 @@ export default function ServicePage() {
           { name: service.menu, path: serviceHref(service.slug) },
         ]}
       />
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1.3fr_0.7fr]">
-        <article className="rounded-3xl bg-white p-6 ring-1 ring-black/5 md:p-8">
+      <section className="bg-paper py-16 md:py-20">
+        <div className="shell grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+        <article className="rounded-[1.2rem] bg-white p-6 ring-1 ring-black/5 md:p-8">
           <ArticleBody text={body} />
           {service.faqs ? (
             <div className="mt-10 space-y-3">
               <h2 className="text-2xl font-extrabold">أسئلة شائعة</h2>
               {service.faqs.map((item) => (
-                <details key={item.q} className="rounded-2xl bg-paper p-4">
+                <details key={item.q} className="faq rounded-2xl bg-paper p-4">
                   <summary className="cursor-pointer font-bold">{item.q}</summary>
                   <p className="mt-2 leading-8 text-muted">{item.a}</p>
                 </details>
@@ -74,13 +75,13 @@ export default function ServicePage() {
           ) : null}
         </article>
         <aside className="space-y-4">
-          <div className="rounded-3xl bg-ink p-6 text-white">
-            <p className="text-sm ice">اطلب هذه الخدمة</p>
-            <p className="mt-2 text-2xl font-extrabold">{company.phoneDisplay}</p>
-            <a href={whatsappHref(`أرغب بالاستفسار عن: ${service.title}`)} className="mt-4 inline-flex rounded-full bg-gold px-4 py-2 font-extrabold text-white">واتساب</a>
+          <div className="rounded-2xl border border-line bg-white p-6 border-s-4 border-s-gold">
+            <p className="text-sm font-bold text-gold">اطلب هذه الخدمة</p>
+            <p className="mt-2 text-2xl font-extrabold text-ink">{company.phoneDisplay}</p>
+            <a href={whatsappHref(`أرغب بالاستفسار عن: ${service.title}`)} className="btn btn-gold mt-4">واتساب</a>
           </div>
           <ContactForm presetService={service.title} />
-          <div className="rounded-3xl bg-white p-5 ring-1 ring-black/5">
+          <div className="rounded-[1.2rem] bg-white p-5 ring-1 ring-black/5">
             <h2 className="font-extrabold">خدمات أخرى</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {services.filter((item) => item.slug !== service.slug).slice(0, 5).map((item) => (
@@ -89,6 +90,7 @@ export default function ServicePage() {
             </ul>
           </div>
         </aside>
+        </div>
       </section>
     </>
   )

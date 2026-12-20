@@ -41,9 +41,10 @@ export default function PostPage() {
         }}
       />
       <PageHero title={post.title} text={post.description} image={post.image} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'المدونة', path: pages.blog }, { name: 'المقال', path: postHref(post.slug) }]} />
-      <article className="mx-auto max-w-3xl px-4 py-12">
+      <article className="bg-paper py-12">
+        <div className="shell max-w-3xl">
         <time dateTime={post.date} className="text-sm text-muted">{post.date}</time>
-        <div className="mt-6 rounded-3xl bg-white p-6 ring-1 ring-black/5 md:p-8">
+        <div className="mt-6 rounded-[1.2rem] bg-white p-6 ring-1 ring-black/5 md:p-8">
           <ArticleBody text={post.body} />
         </div>
         <h2 className="mt-10 text-xl font-extrabold">مقالات أخرى</h2>
@@ -52,6 +53,7 @@ export default function PostPage() {
             <li key={item.slug}><Link to={postHref(item.slug)} className="font-semibold hover:text-gold-deep">{item.title}</Link></li>
           ))}
         </ul>
+        </div>
       </article>
     </>
   )
