@@ -101,8 +101,11 @@ function LanguageMenu() {
 
 function HeaderLogo() {
   const { company } = useLocalized()
+  const { locale } = usePreferences()
+  const desktopBrand = locale === 'en' ? company.short : company.name
+  const brandSub = locale === 'en' ? 'Air Conditioning & Contracting' : company.english
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+    <Link to="/" className="flex min-w-0 max-w-full items-center gap-2 justify-self-start sm:gap-2.5">
       <img
         src="/logo.png"
         alt=""
@@ -110,10 +113,10 @@ function HeaderLogo() {
         height={520}
         className="nav-logo-icon"
       />
-      <span className="nav-brand-text">
+      <span className="nav-brand-text min-w-0">
         <span className="nav-brand block xl:hidden">{company.short}</span>
-        <span className="nav-brand hidden xl:block">{company.name}</span>
-        <span className="nav-brand-en">{company.english}</span>
+        <span className="nav-brand hidden xl:block">{desktopBrand}</span>
+        <span className="nav-brand-en">{brandSub}</span>
       </span>
     </Link>
   )
@@ -150,9 +153,9 @@ export function Header() {
   return (
     <>
     <header ref={headerRef} className="site-header fixed top-0 z-50 w-full">
-      <div className="nav-shell relative flex h-16 items-center justify-between gap-1.5 min-[360px]:gap-2 sm:gap-3">
+      <div className="nav-shell grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <HeaderLogo />
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center xl:flex" aria-label={copy.nav.main}>
+        <nav className="hidden items-center justify-self-center xl:flex" aria-label={copy.nav.main}>
           <NavLink to="/" end className={({ isActive }) => navClass(isActive)}>{copy.nav.home}</NavLink>
           <NavLink to={pages.about} className={({ isActive }) => navClass(isActive)}>{copy.nav.about}</NavLink>
           <NavLink to={pages.branches} className={({ isActive }) => navClass(isActive)}>{copy.nav.branches}</NavLink>
@@ -177,7 +180,7 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="nav-actions flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2">
+        <div className="nav-actions flex shrink-0 items-center justify-self-end gap-1 min-[360px]:gap-1.5 sm:gap-2">
           <a href={whatsappHref(copy.home.whatsapp)} className="nav-cta hidden sm:inline-flex">
             {copy.actions.contact}
           </a>
