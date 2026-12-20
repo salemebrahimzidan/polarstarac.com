@@ -36,7 +36,7 @@ export function TermsPage() {
   return (
     <>
       <Seo title={`${copy.legal.termsTitle} - ${company.short}`} description={copy.legal.termsDescription} path={pages.terms} crumbs={crumbs} />
-      <PageHero title={copy.legal.termsTitle} text={copy.legal.termsLead} image={photos.engineering} crumbs={crumbs} />
+      <PageHero title={copy.legal.termsTitle} text={copy.legal.termsLead} image={photos.office} crumbs={crumbs} />
       <article className="prose-page">
         {termsSections.map((section) => (
           <section key={section.title}>

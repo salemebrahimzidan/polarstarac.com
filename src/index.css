@@ -504,7 +504,15 @@ html.dark ::selection {
 }
 
 .hero-shade-page {
-  background-image: linear-gradient(to left, var(--color-hero-from), var(--color-hero-via-page), transparent);
+  background-image:
+    linear-gradient(to left, rgb(2 6 23 / 0.88), rgb(2 6 23 / 0.62) 52%, rgb(2 6 23 / 0.4)),
+    linear-gradient(to top, rgb(2 6 23 / 0.42), transparent 52%);
+}
+
+html[dir="ltr"] .hero-shade-page {
+  background-image:
+    linear-gradient(to right, rgb(2 6 23 / 0.88), rgb(2 6 23 / 0.62) 52%, rgb(2 6 23 / 0.4)),
+    linear-gradient(to top, rgb(2 6 23 / 0.42), transparent 52%);
 }
 
 .area-tabs {
@@ -593,36 +601,6 @@ html.dark ::selection {
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-}
-
-@media (max-width: 639px) {
-  .nav-shell {
-    width: min(1152px, calc(100% - 1.25rem));
-  }
-
-  .nav-brand {
-    font-size: 0.95rem;
-    line-height: 1.2rem;
-    white-space: nowrap;
-  }
-
-  .nav-brand-en {
-    display: none;
-  }
-
-  .nav-logo-icon {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .nav-icon {
-    width: 2.125rem;
-    height: 2.125rem;
-  }
-
-  .nav-menu {
-    padding: 0.4rem;
-  }
 }
 
 .nav-drop-link {
@@ -768,39 +746,62 @@ html.dark ::selection {
   box-shadow: var(--shadow-dropdown);
 }
 
-.nav-lang-menu {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  inset-inline-end: 0;
-  z-index: 80;
-  min-width: 9.5rem;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 0.9rem;
-  background: var(--color-card);
-  box-shadow: var(--shadow-dropdown);
-  padding: 0.3rem;
+.nav-lang {
+  position: relative;
 }
 
-.nav-lang-option {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border-radius: 0.7rem;
-  padding: 0.55rem 0.75rem;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-align: start;
-  transition: background 0.2s ease, color 0.2s ease;
+@media (max-width: 639px) {
+  .nav-shell {
+    width: min(1152px, calc(100% - 1.25rem));
+  }
+
+  .nav-brand {
+    font-size: 0.95rem;
+    line-height: 1.2rem;
+    white-space: nowrap;
+  }
+
+  .nav-brand-en {
+    display: none;
+  }
+
+  .nav-logo-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .nav-icon {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+
+  .nav-menu {
+    padding: 0.4rem;
+  }
 }
 
-.nav-lang-option:hover,
-.nav-lang-option.is-active {
-  background: var(--color-accent-muted);
-  color: var(--color-gold);
+@media (max-width: 359px) {
+  .nav-shell {
+    width: min(1152px, calc(100% - 1rem));
+  }
+
+  .nav-brand-text {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 0.3rem;
+  }
+
+  .nav-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .nav-logo-icon {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
 }
 
 .theme-sun {

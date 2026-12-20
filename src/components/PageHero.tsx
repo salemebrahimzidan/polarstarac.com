@@ -22,7 +22,7 @@ export function PageHero({
   return (
     <section className="bg-paper px-3 pt-2 md:px-6">
       <div className="relative mx-auto min-h-[18rem] max-w-[1240px] overflow-hidden rounded-[1.75rem] bg-ink text-white md:min-h-[22rem]">
-        <SmartImage image={image} alt="" className="absolute inset-0 h-full w-full object-cover" width={1600} height={700} />
+        <SmartImage image={image} alt="" priority className="absolute inset-0 h-full w-full object-cover" width={1600} height={700} />
         <div className="hero-shade-page absolute inset-0" />
         <div className="relative px-5 py-12 md:px-10 md:py-16">
           <div className="max-w-3xl border-s-2 border-gold ps-5 md:ps-7">
