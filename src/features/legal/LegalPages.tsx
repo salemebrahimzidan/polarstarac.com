@@ -1,48 +1,57 @@
 import { PageHero } from '../../components/PageHero.tsx'
 import { pages } from '../../content/paths.ts'
 import { Seo } from '../../components/Seo.tsx'
+import { company } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
-import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export function PrivacyPage() {
-  const copy = useCopy()
-  const { company, privacySections } = useLocalized()
-  const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.legal.privacyTitle, path: pages.privacy }]
   return (
     <>
-      <Seo title={`${copy.legal.privacyTitle} - ${company.short}`} description={copy.legal.privacyDescription} path={pages.privacy} crumbs={crumbs} />
-      <PageHero title={copy.legal.privacyTitle} text={copy.legal.privacyLead} image={photos.office} crumbs={crumbs} />
+      <Seo title="سياسة الخصوصية - شركة بولار ستار للتكييف والمقاولات" description="كيف تتعامل بولار ستار مع بيانات التواصل وملفات تعريف الارتباط." path={pages.privacy} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'سياسة الخصوصية', path: pages.privacy }]} />
+      <PageHero title="سياسة الخصوصية" text="باستخدامك لهذا الموقع فإنك توافق على سياسة الخصوصية التالية." image={photos.office} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'سياسة الخصوصية', path: pages.privacy }]} />
       <article className="prose-page">
-        <p>{copy.legal.privacyIntro}</p>
-        {privacySections.map((section) => (
-          <section key={section.title}>
-            <h2>{section.title}</h2>
-            <p>{section.text}</p>
-          </section>
-        ))}
-        <h2>{copy.legal.contactTitle}</h2>
-        <p>{company.phoneTel} — {company.email} — {company.address}. {company.hours}.</p>
+        <p>تلتزم {company.english} بحماية خصوصية الزوار والعملاء، والحفاظ على سرية البيانات الشخصية بما يتوافق مع الأنظمة المعمول بها في المملكة العربية السعودية.</p>
+        <h2>المعلومات التي نقوم بجمعها</h2>
+        <p>قد تُجمع بيانات عند تعبئة نموذج التواصل أو طلب عرض سعر أو التواصل عبر واتساب أو الاتصال بخدمة العملاء: الاسم، رقم الجوال، البريد، المدينة أو موقع المشروع، وتفاصيل الخدمة. وقد تُجمع معلومات تقنية مثل عنوان IP ونوع المتصفح والصفحات التي تمت زيارتها وملفات تعريف الارتباط.</p>
+        <h2>كيفية استخدام المعلومات</h2>
+        <p>للرد على الاستفسارات، وتقديم عروض الأسعار، وتحسين تجربة الاستخدام، والمتابعة الفنية، والتحليلات الإحصائية. لا تُستخدم البيانات بشكل يخالف أنظمة المملكة. في هذه النسخة لا تُخزَّن رسائل النموذج في قاعدة بيانات، بل تُجهَّز رسالة واتساب.</p>
+        <h2>مشاركة المعلومات</h2>
+        <p>لا نبيع البيانات الشخصية ولا نؤجرها. قد تُشارك في حدود تنفيذ الخدمة أو الالتزام القانوني أو حماية الحقوق.</p>
+        <h2>ملفات تعريف الارتباط</h2>
+        <p>قد تُستخدم لتحسين التصفح وتذكر التفضيلات. يمكن تعطيلها من إعدادات المتصفح.</p>
+        <h2>حماية البيانات والروابط الخارجية</h2>
+        <p>نتخذ إجراءات مناسبة ضد الوصول غير المصرح به، دون ضمان مطلق لحماية الإرسال عبر الإنترنت. لسنا مسؤولين عن سياسات المواقع الخارجية المرتبطة من الموقع.</p>
+        <h2>التواصل</h2>
+        <p>الهاتف وواتساب: {company.phoneTel} — البريد: {company.email} — المقر: {company.address}. ساعات العمل المنشورة في التذييل: {company.hours}.</p>
       </article>
     </>
   )
 }
 
 export function TermsPage() {
-  const copy = useCopy()
-  const { company, termsSections } = useLocalized()
-  const crumbs = [{ name: copy.nav.home, path: '/' }, { name: copy.legal.termsTitle, path: pages.terms }]
   return (
     <>
-      <Seo title={`${copy.legal.termsTitle} - ${company.short}`} description={copy.legal.termsDescription} path={pages.terms} crumbs={crumbs} />
-      <PageHero title={copy.legal.termsTitle} text={copy.legal.termsLead} image={photos.engineering} crumbs={crumbs} />
+      <Seo title="الشروط والأحكام - شركة بولار ستار للتكييف والمقاولات" description="شروط استخدام موقع بولار ستار وطلبات الخدمة والتركيب والضمان." path={pages.terms} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'الشروط والأحكام', path: pages.terms }]} />
+      <PageHero title="الشروط والأحكام" text="باستخدامك للموقع أو طلب أي من خدماتنا فإنك توافق على الشروط التالية." image={photos.engineering} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'الشروط والأحكام', path: pages.terms }]} />
       <article className="prose-page">
-        {termsSections.map((section) => (
-          <section key={section.title}>
-            <h2>{section.title}</h2>
-            <p>{section.text}</p>
-          </section>
-        ))}
-        <p>{company.english}</p>
+        <h2>1. طبيعة الخدمات</h2>
+        <p>تشمل أنظمة التكييف المركزي وحلول HVAC والتوريد والتركيب والصيانة الدورية وإصلاح الأعطال والاستشارات الهندسية. جميع الخدمات تخضع للدراسة الفنية والمعاينة عند الحاجة.</p>
+        <h2>2. طلبات الخدمة وعروض الأسعار</h2>
+        <p>طلبات الموقع وعروض الأسعار مبدئية، وقد تختلف الأسعار النهائية حسب مساحة المشروع ونوع النظام وحالة الموقع والأعمال الإضافية. تحتفظ الشركة بحق طلب معاينة قبل اعتماد التنفيذ. لا يُعد الطلب عقدًا إلا بعد اعتماد الشركة.</p>
+        <h2>3. التوصيل والتركيب</h2>
+        <p>تتوفر الخدمات داخل المدن التي تغطيها الشركة. يُنسَّق الموعد بعد تأكيد الطلب واعتماد المعاينة واستكمال الدفعات. لا تتحمل الشركة تأخيرًا ناتجًا عن عدم جاهزية الموقع أو عدم تجاوب العميل أو ظروف خارجة عن الإرادة.</p>
+        <h2>4. نطاق التركيب</h2>
+        <p>يشمل التركيب الأعمال المتفق عليها فقط، ولا يشمل تلقائيًا الأعمال المدنية أو التكسير أو الدهانات أو تمديدات الكهرباء أو التأسيسات الإضافية أو الديكور. الأعمال الإضافية تُحتسب بشكل منفصل بعد موافقة العميل. لا تتحمل الشركة جودة تأسيسات نفّذها طرف آخر.</p>
+        <h2>5. مسؤولية العميل</h2>
+        <p>إدخال بيانات صحيحة، وتجهيز الموقع، وتوفير مصدر كهرباء مناسب، والتأكد من جاهزية التأسيس إن وجد.</p>
+        <h2>6. التأخير</h2>
+        <p>يحق للشركة إعادة الجدولة عند عدم جاهزية الموقع أو الظروف الجوية أو تعذر الوصول الآمن أو وجود مخاطر. لا تتحمل الشركة تأخير الموردين أو الشحن أو الظروف الخارجة عن السيطرة.</p>
+        <h2>7. الإلغاء والاسترجاع</h2>
+        <p>يمكن طلب الإلغاء قبل بدء التنفيذ أو التوريد، وقد تُطبق رسوم إدارية بحسب حالة الطلب. بعد بدء التركيب لا تُسترد قيمة الخدمة المنفذة. التلف الواضح عند التسليم يُعالج أو تُستبدل الوحدة حسب التقييم الفني.</p>
+        <h2>8. الضمان</h2>
+        <p>ضمان التركيب يغطي أخطاء التنفيذ الفني خلال المدة المحددة، ولا يشمل سوء الاستخدام أو العبث أو الصيانة من جهات غير معتمدة أو أعطال الكهرباء والتأسيس غير المناسب. ضمان الأجهزة يخضع لسياسة الوكيل أو الشركة المصنعة.</p>
+        <h2>9. حدود المسؤولية والملكية والقانون</h2>
+        <p>تقتصر مسؤولية الشركة على قيمة الخدمة محل النزاع. محتويات الموقع ملك لـ {company.english}. تخضع الشروط لأنظمة المملكة العربية السعودية.</p>
       </article>
     </>
   )
