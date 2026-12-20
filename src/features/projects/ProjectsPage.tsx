@@ -26,20 +26,21 @@ export default function ProjectsPage() {
         image={photos.tower}
         crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'المشاريع', path: '/projects' }]}
       />
-      <section className="shell py-16">
+      <section className="bg-paper py-16 md:py-20">
+        <div className="shell">
         <div className="flex gap-2 overflow-x-auto pb-2">
           {projectCategories.map((category) => (
             <button
               key={category.id}
               type="button"
               onClick={() => setFilter(category.id)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${filter === category.id ? 'bg-ink text-white' : 'bg-white ring-1 ring-black/10'}`}
+              className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${filter === category.id ? 'bg-gold text-white' : 'bg-white text-ink ring-1 ring-black/10'}`}
             >
               {category.label}
             </button>
           ))}
         </div>
-        <ul className="mt-6 divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+        <ul className="mt-6 divide-y divide-line overflow-hidden rounded-[1.2rem] bg-white ring-1 ring-black/5">
           {visible.map((project) => {
             const row = (
               <span className="flex items-center justify-between gap-4 px-5 py-4">
@@ -59,6 +60,7 @@ export default function ProjectsPage() {
             )
           })}
         </ul>
+        </div>
       </section>
     </>
   )

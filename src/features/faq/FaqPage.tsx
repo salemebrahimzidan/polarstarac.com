@@ -25,13 +25,15 @@ export default function FaqPage() {
         }}
       />
       <PageHero title="الأسئلة الشائعة" text="إجابات منشورة حول خدمات التكييف المركزي وVRF في جدة ومكة." image={photos.office} crumbs={[{ name: 'الرئيسية', path: '/' }, { name: 'الأسئلة الشائعة', path: pages.faq }]} />
-      <section className="mx-auto max-w-3xl space-y-3 px-4 py-16">
+      <section className="bg-paper py-16">
+        <div className="shell max-w-3xl space-y-3">
         {items.map((item) => (
-          <details key={item.q} className="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+          <details key={item.q} className="faq panel p-5">
             <summary className="cursor-pointer font-extrabold">{item.q}</summary>
             <p className="mt-3 leading-8 text-muted">{item.a}</p>
           </details>
         ))}
+        </div>
       </section>
     </>
   )

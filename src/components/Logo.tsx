@@ -9,10 +9,10 @@ export function Logo({ light = false }: { light?: boolean }) {
         alt=""
         width={520}
         height={520}
-        className="size-12 shrink-0 rounded-lg"
+        className="size-10 shrink-0 rounded-xl sm:size-12"
       />
       <span className="min-w-0">
-        <span className={`block truncate text-sm font-extrabold leading-5 ${light ? 'text-white' : 'text-ink'}`}>{company.name}</span>
+        <span className={`block text-[13px] font-extrabold leading-5 sm:text-sm ${light ? 'text-white' : 'text-ink'}`}>{company.name}</span>
         <span className={`block text-[11px] font-semibold tracking-[0.08em] ${light ? 'ice' : 'text-gold'}`}>{company.english}</span>
       </span>
     </Link>

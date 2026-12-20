@@ -3,19 +3,20 @@ import { pages, serviceHref } from '../content/paths.ts'
 import { company, mailHref, socials, telHref } from '../content/site.ts'
 import { services } from '../content/services.ts'
 import { Logo } from './Logo.tsx'
+import { RatingStars } from './RatingStars.tsx'
+import { socialIcons } from './SocialIcons.tsx'
 
 export function Footer() {
   return (
-    <footer className="mt-8 bg-ink text-white">
-      <div className="h-px bg-gradient-to-l from-transparent via-gold to-transparent" />
+    <footer className="mt-6 bg-ink text-white">
       <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo light />
           <p className="mt-5 max-w-sm text-sm leading-8 text-white/70">
             تصميم وتوريد وتنفيذ أنظمة التكييف المركزي والدكت وأنظمة VRF للفلل والمشاريع التجارية في جدة ومكة، بضمان 10 سنوات على الأعمال المنفذة.
           </p>
-          <a href={company.maps} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold ice">
-            <span className="size-1.5 rounded-full bg-gold" />
+          <a href={company.maps} target="_blank" rel="noreferrer" className="mt-5 inline-flex flex-col gap-2 text-sm font-bold ice">
+            <RatingStars value={company.googleRating} label={company.googleRating} />
             5.0 على جوجل — {company.googleReviews} تقييم
           </a>
         </div>
@@ -57,12 +58,22 @@ export function Footer() {
               <span className="block text-white/50">{company.reply}</span>
             </li>
           </ul>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {socials.map((item) => (
-              <a key={item.name} href={item.href} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-bold text-white/80 hover:border-gold hover:text-gold">
-                {item.name}
-              </a>
-            ))}
+          <div className="mt-5 flex flex-nowrap gap-1">
+            {socials.map((item) => {
+              const Icon = socialIcons[item.name]
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={item.name}
+                  className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg transition hover:opacity-80"
+                >
+                  <Icon className="size-8" />
+                </a>
+              )
+            })}
           </div>
         </div>
       </div>

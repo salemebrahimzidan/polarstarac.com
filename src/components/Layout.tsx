@@ -1,9 +1,9 @@
-import { MessageCircle } from 'lucide-react'
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { whatsappHref } from '../content/site.ts'
 import { Footer } from './Footer.tsx'
 import { Header } from './Header.tsx'
+import { WhatsAppIcon } from './SocialIcons.tsx'
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -20,10 +20,10 @@ export function Layout() {
       <Footer />
       <a
         href={whatsappHref('مرحبًا، أرغب بالتواصل مع شركة بولار ستار')}
-        className="fixed bottom-4 end-4 z-40 grid size-12 place-items-center rounded-full bg-[#128C7E] text-white shadow-lg ring-2 ring-white"
+        className="fixed bottom-4 end-4 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#20bd5a]"
         aria-label="واتساب"
       >
-        <MessageCircle className="size-7" />
+        <WhatsAppIcon className="size-8" />
       </a>
     </div>
   )
