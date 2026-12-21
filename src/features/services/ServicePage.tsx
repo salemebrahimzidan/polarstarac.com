@@ -2,10 +2,10 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { ArticleBody } from '../../components/ArticleBody.tsx'
 import { ContactForm } from '../../components/ContactForm.tsx'
 import { PageHero } from '../../components/PageHero.tsx'
-import { Seo } from '../../components/Seo.tsx'
+import { Seo, faqSchema } from '../../components/Seo.tsx'
 import { pages, serviceHref } from '../../content/paths.ts'
 import { getService } from '../../content/services.ts'
-import { whatsappHref } from '../../content/site.ts'
+import { SITE_URL, whatsappHref } from '../../content/site.ts'
 import { useCopy, useLocalized, usePreferences } from '../../i18n/context.tsx'
 
 export default function ServicePage() {
@@ -40,19 +40,26 @@ export default function ServicePage() {
   return (
     <>
       <Seo
-        title={`${service.title} - ${company.short}`}
+        title={`${service.title} | ${company.short}`}
         description={service.description}
         path={serviceHref(service.slug)}
         image={service.image.jpg}
+        imageAlt={service.title}
         crumbs={crumbs}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Service',
-          name: service.title,
-          description: service.description,
-          provider: { '@type': 'HVACBusiness', name: company.name, telephone: company.phoneTel },
-          areaServed: locale === 'ar' ? 'جدة ومكة المكرمة' : 'Jeddah and Makkah',
-        }}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: service.title,
+            description: service.description,
+            url: `${SITE_URL}${serviceHref(service.slug)}`,
+            image: `${SITE_URL}${service.image.jpg}`,
+            provider: { '@type': 'HVACBusiness', '@id': `${SITE_URL}/#business`, name: company.name, telephone: company.phoneTel },
+            areaServed: locale === 'ar' ? ['جدة', 'مكة المكرمة', 'المملكة العربية السعودية'] : ['Jeddah', 'Makkah', 'Saudi Arabia'],
+            serviceType: service.title,
+          },
+          ...(service.faqs?.length ? [faqSchema(service.faqs)] : []),
+        ]}
       />
       <PageHero
         eyebrow={copy.services.eyebrow}

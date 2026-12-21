@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.polarstarac.com" }], "destination": "https://polarstarac.com/:path*", "permanent": true },
     { "source": "/about", "destination": "/من-نحن", "permanent": true },
     { "source": "/branches", "destination": "/فروعنا", "permanent": true },
     { "source": "/services", "destination": "/خدماتنا", "permanent": true },
@@ -29,5 +30,19 @@
     { "source": "/blog/vrv-hotel-maintenance", "destination": "/نظام-تكييف-vrv", "permanent": true },
     { "source": "/blog/hvac-system-types", "destination": "/انواع-انظمة-التكييف", "permanent": true },
     { "source": "/blog/central-ac-types", "destination": "/انواع-المكيف-المركزي", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/sitemap.xml",
+      "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/404.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
   ]
 }

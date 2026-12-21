@@ -4,6 +4,7 @@ import { SmartImage } from '../../components/SmartImage.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { pages, serviceHref } from '../../content/paths.ts'
 import { photos } from '../../content/media.ts'
+import { SITE_URL } from '../../content/site.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function ServicesPage() {
@@ -17,7 +18,20 @@ export default function ServicesPage() {
         title={copy.services.seoTitle}
         description={copy.services.seoDescription}
         path={pages.services}
+        image={photos.industrial.jpg}
+        imageAlt={copy.services.title}
         crumbs={crumbs}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: copy.services.seoTitle,
+          itemListElement: services.map((service, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: service.title,
+            url: `${SITE_URL}${serviceHref(service.slug)}`,
+          })),
+        }}
       />
       <PageHero
         title={copy.services.title}

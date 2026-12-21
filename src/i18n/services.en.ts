@@ -17,7 +17,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Supply and installation of VRF systems for projects in Saudi Arabia',
     menu: 'VRF systems for projects in Saudi Arabia',
     summary: 'Supply, design, installation, and maintenance of VRF for commercial and residential projects across the Kingdom.',
-    description: 'Polar Star supplies and installs VRF systems for projects in Saudi Arabia.',
+    description: 'Polar Star in Jeddah supplies, designs, installs, and maintains VRF systems for commercial and residential projects in Saudi Arabia.',
     lead: 'Polar Star supplies, designs, installs, and maintains modern VRF systems in Saudi Arabia.',
     blocks: [
       {
@@ -47,7 +47,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Supply and installation of air conditioning in Jeddah',
     menu: 'Air conditioning supply and installation in Jeddah',
     summary: 'Concealed central air conditioning for villas and commercial projects in Jeddah, including copper, ductwork, and commissioning tests.',
-    description: 'Polar Star supplies and installs concealed central air conditioning, copper, and ductwork in Jeddah.',
+    description: 'Polar Star supplies and installs concealed central air conditioning in Jeddah for villas and commercial projects, including copper, ductwork, and commissioning.',
     lead: 'Polar Star supplies and installs concealed central air conditioning for villas and commercial projects in Jeddah, including copper runs, ductwork, commissioning tests, and handover.',
     blocks: [
       {
@@ -96,7 +96,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'HVAC engineering advice',
     menu: 'HVAC engineering advice',
     summary: 'Technical studies that match HVAC to the cooling load, the building, and energy use in Jeddah.',
-    description: 'Polar Star HVAC engineering advice for commercial projects and villas in Jeddah.',
+    description: 'HVAC engineering advice in Jeddah from Polar Star: cooling-load calculations and system selection for commercial projects and villas.',
     lead: 'Polar Star advises on HVAC for commercial projects and villas in Jeddah. The studies pick systems that fit the building, the cooling load, how the space is used, and energy use.',
     points: ['Technical advice on units', 'Central system advice', 'Cooling-load calculations', 'HVAC selection', 'Energy-use review'],
     blocks: [
@@ -133,7 +133,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Scheduled maintenance',
     menu: 'Scheduled maintenance',
     summary: 'Preventive maintenance for central, VRF, and VRV systems in Jeddah so efficiency holds and breakdowns drop.',
-    description: 'Scheduled maintenance for air conditioning and central systems in Jeddah from Polar Star.',
+    description: 'Scheduled preventive maintenance for air conditioning, central systems, VRF, and VRV in Jeddah from Polar Star, including duct and filter cleaning.',
     lead: 'Polar Star maintains air conditioning for commercial projects and villas in Jeddah so systems stay efficient and sudden faults are less common.',
     points: ['Unit maintenance', 'Central system maintenance', 'Equipment service', 'Duct and filter cleaning', 'Ventilation checks', 'Performance follow-up', 'Control calibration', 'Preventive maintenance'],
     blocks: [
@@ -178,7 +178,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Air-conditioning repairs',
     menu: 'Air-conditioning repairs',
     summary: 'Diagnosis and repair of central, concealed, VRF, and VRV systems in Jeddah.',
-    description: 'Polar Star repairs central and concealed air conditioning in Jeddah.',
+    description: 'Polar Star repairs central, concealed, and VRF air conditioning in Jeddah, including weak cooling, water leaks, and sudden stoppages.',
     lead: 'Repair in Jeddah starts with finding weak cooling, water leaks, and operating faults. Polar Star repairs central and concealed systems in villas and buildings.',
     points: ['Available around the clock', 'Attendance within hours', 'Jeddah and north Jeddah'],
     blocks: [
@@ -216,7 +216,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Central air conditioning and ductwork',
     menu: 'Central air conditioning and ductwork',
     summary: 'Design and installation of airways, plus maintenance of central and concealed systems for villas, palaces, and projects.',
-    description: 'Polar Star supplies and installs central air conditioning and ductwork in Jeddah, Makkah, Riyadh, and Taif.',
+    description: 'Polar Star supplies and installs central air conditioning and concealed ductwork for villas, palaces, and projects in Jeddah, Makkah, Riyadh, and Taif.',
     lead: 'Polar Star provides air-conditioning and contracting work with a clear standard of installation.',
     blocks: [
       {
@@ -241,7 +241,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Warranty for air conditioners and systems',
     menu: 'Air-conditioning warranty',
     summary: 'Up to 10 years on installation work for central systems in Jeddah.',
-    description: 'Polar Star warranty for central air conditioning in villas and commercial projects.',
+    description: 'Polar Star warranty for central air conditioning in Jeddah, covering installation work for up to 10 years on villas and commercial projects.',
     lead: 'Polar Star provides a warranty on air conditioners and central systems for commercial projects and villas in Jeddah, so operation stays stable after HVAC installation.',
     blocks: [
       {
@@ -271,7 +271,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Central air conditioning and ductwork in Jeddah and Makkah',
     menu: 'Central AC and ductwork in Jeddah and Makkah',
     summary: 'Design and installation of central systems, VRF, chillers, and AHUs for villas and projects in Jeddah and Makkah.',
-    description: 'Polar Star installs central air conditioning and ductwork in Jeddah and Makkah.',
+    description: 'Polar Star designs and installs central air conditioning, ductwork, VRF, chillers, and AHUs for villas and projects in Jeddah and Makkah.',
     lead: 'Polar Star designs and installs central air conditioning for commercial projects and villas in Jeddah. These systems cool and ventilate large areas in villas, hotels, offices, restaurants, and multi-storey buildings.',
     points: ['Low noise', 'High operating quality'],
     blocks: [
@@ -316,7 +316,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Air-conditioning installation and maintenance in Jeddah',
     menu: 'Installation and maintenance in Jeddah',
     summary: 'AC cleaning, fault repair, refrigerant charging, and installation or relocation of split and central units in Jeddah.',
-    description: 'Polar Star installs and maintains air conditioning in Jeddah: cleaning, repair, and moving units.',
+    description: 'Air-conditioning installation and maintenance in Jeddah from Polar Star: cleaning, fault repair, refrigerant charging, and split or central unit relocation.',
     lead: 'A published service for installation and maintenance in Jeddah, with technicians available around the clock.',
     blocks: [
       {
@@ -337,7 +337,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Cold and freezer rooms',
     menu: 'Cold and freezer rooms',
     summary: 'Cold rooms and freezer rooms for commercial and industrial use.',
-    description: 'Polar Star supplies and installs cold rooms and freezer rooms.',
+    description: 'Polar Star supplies and installs cold rooms and freezer rooms in Saudi Arabia for commercial and industrial use, with insulation and efficient plant.',
     lead: 'Complete cold-room and freezer-room solutions for commercial and industrial needs.',
     blocks: [
       {
@@ -359,7 +359,7 @@ export const servicesEn: Record<string, ServiceText> = {
     title: 'Commercial display refrigerators',
     menu: 'Display refrigerators',
     summary: 'Display fridges and carts for restaurants, cafés, and shops, with quiet operation.',
-    description: 'Polar Star supplies display refrigerators and carts for restaurants, cafés, and shops.',
+    description: 'Polar Star supplies commercial display refrigerators and carts in Jeddah for restaurants, cafés, and shops, with quiet cooling, safety glass, and LED lighting.',
     lead: 'A range of display refrigerators and carts for restaurants, cafés, and shops.',
     blocks: [
       {

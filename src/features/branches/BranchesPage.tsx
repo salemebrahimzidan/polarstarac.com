@@ -1,9 +1,9 @@
 import { MapPin } from 'lucide-react'
 import { pages } from '../../content/paths.ts'
 import { PageHero } from '../../components/PageHero.tsx'
-import { Seo } from '../../components/Seo.tsx'
+import { Seo, organizationSchema } from '../../components/Seo.tsx'
 import { ServiceAreaCards } from '../../components/ServiceAreaCards.tsx'
-import { mailHref, telHref, whatsappHref } from '../../content/site.ts'
+import { SITE_URL, mailHref, telHref, whatsappHref } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
@@ -19,7 +19,20 @@ export default function BranchesPage() {
         title={page.seoTitle}
         description={page.seoDescription}
         path={pages.branches}
+        image={photos.city.jpg}
+        imageAlt={page.title}
         crumbs={crumbs}
+        jsonLd={[
+          organizationSchema(),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: page.seoTitle,
+            url: `${SITE_URL}${pages.branches}`,
+            inLanguage: 'ar-SA',
+            about: { '@id': `${SITE_URL}/#business` },
+          },
+        ]}
       />
       <PageHero
         title={page.title}

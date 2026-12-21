@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { getProject } from '../../content/projects.ts'
-import { whatsappHref } from '../../content/site.ts'
+import { SITE_URL, whatsappHref } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
 import { useCopy, useLocalized, usePreferences } from '../../i18n/context.tsx'
 
@@ -36,7 +36,20 @@ export default function ProjectPage() {
         title={`${project.name} | ${company.short}`}
         description={project.summary}
         path={`/projects/${project.slug}`}
+        image={(project.image ?? photos.makkah).jpg}
+        imageAlt={project.name}
         crumbs={crumbs}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: project.name,
+          description: project.summary,
+          inLanguage: 'ar-SA',
+          image: `${SITE_URL}${(project.image ?? photos.makkah).jpg}`,
+          author: { '@type': 'Organization', name: company.name, url: SITE_URL },
+          publisher: { '@type': 'Organization', name: company.name },
+          mainEntityOfPage: `${SITE_URL}/projects/${project.slug}`,
+        }}
       />
       <PageHero
         title={project.name}
