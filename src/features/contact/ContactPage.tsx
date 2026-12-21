@@ -2,9 +2,9 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { ContactForm } from '../../components/ContactForm.tsx'
 import { pages } from '../../content/paths.ts'
 import { PageHero } from '../../components/PageHero.tsx'
-import { Seo } from '../../components/Seo.tsx'
+import { Seo, organizationSchema } from '../../components/Seo.tsx'
 import { WhatsAppIcon } from '../../components/SocialIcons.tsx'
-import { mailHref, telHref, whatsappHref } from '../../content/site.ts'
+import { SITE_URL, mailHref, telHref, whatsappHref } from '../../content/site.ts'
 import { photos } from '../../content/media.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
@@ -25,7 +25,20 @@ export default function ContactPage() {
         title={copy.contact.seoTitle}
         description={copy.contact.seoDescription}
         path={pages.contact}
+        image={photos.office.jpg}
+        imageAlt={copy.contact.title}
         crumbs={crumbs}
+        jsonLd={[
+          organizationSchema(),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: copy.contact.seoTitle,
+            url: `${SITE_URL}${pages.contact}`,
+            inLanguage: 'ar-SA',
+            about: { '@id': `${SITE_URL}/#business` },
+          },
+        ]}
       />
       <PageHero
         eyebrow={copy.contact.eyebrow}

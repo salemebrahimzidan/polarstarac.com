@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { PartnerStrip } from './PartnerStrip.tsx'
 import { ServiceAreaCards } from '../../components/ServiceAreaCards.tsx'
 import { SmartImage } from '../../components/SmartImage.tsx'
-import { Seo, organizationSchema } from '../../components/Seo.tsx'
+import { Seo, faqSchema, organizationSchema, websiteSchema } from '../../components/Seo.tsx'
 import { WhatsAppIcon } from '../../components/SocialIcons.tsx'
 import { StatFigure } from '../../components/StatFigure.tsx'
 import { pages, postHref, serviceHref } from '../../content/paths.ts'
@@ -37,7 +37,8 @@ export default function HomePage() {
         description={home.seoDescription}
         path="/"
         image={photos.city.jpg}
-        jsonLd={organizationSchema()}
+        imageAlt={home.heroAlt}
+        jsonLd={[organizationSchema(), websiteSchema(), faqSchema(homeFaqs)]}
       />
 
       <section className="bg-paper px-3 pb-4 pt-1 md:px-6">

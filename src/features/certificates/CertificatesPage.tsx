@@ -2,6 +2,7 @@ import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { pages } from '../../content/paths.ts'
 import { photos, warrantyLetters } from '../../content/media.ts'
+import { SITE_URL } from '../../content/site.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function CertificatesPage() {
@@ -16,7 +17,16 @@ export default function CertificatesPage() {
         title={page.seoTitle}
         description={page.seoDescription}
         path={pages.certificates}
+        image={photos.pipes.jpg}
+        imageAlt={page.title}
         crumbs={crumbs}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: page.seoTitle,
+          url: `${SITE_URL}${pages.certificates}`,
+          inLanguage: 'ar-SA',
+        }}
       />
       <PageHero
         title={page.title}

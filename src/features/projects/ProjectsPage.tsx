@@ -4,6 +4,7 @@ import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { type ProjectCategory } from '../../content/projects.ts'
 import { photos } from '../../content/media.ts'
+import { SITE_URL } from '../../content/site.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function ProjectsPage() {
@@ -22,7 +23,16 @@ export default function ProjectsPage() {
         title={copy.projects.seoTitle}
         description={copy.projects.seoDescription}
         path="/projects"
+        image={photos.tower.jpg}
+        imageAlt={copy.projects.title}
         crumbs={crumbs}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: copy.projects.seoTitle,
+          url: `${SITE_URL}/projects`,
+          inLanguage: 'ar-SA',
+        }}
       />
       <PageHero
         title={copy.projects.title}

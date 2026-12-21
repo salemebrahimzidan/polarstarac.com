@@ -4,6 +4,7 @@ import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { pages, postHref } from '../../content/paths.ts'
 import { photos } from '../../content/media.ts'
+import { SITE_URL } from '../../content/site.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function BlogPage() {
@@ -17,7 +18,23 @@ export default function BlogPage() {
         title={copy.blog.seoTitle}
         description={copy.blog.seoDescription}
         path={pages.blog}
+        image={photos.interior.jpg}
+        imageAlt={copy.blog.title}
         crumbs={crumbs}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: copy.blog.seoTitle,
+          url: `${SITE_URL}${pages.blog}`,
+          inLanguage: 'ar-SA',
+          blogPost: posts.map((post) => ({
+            '@type': 'BlogPosting',
+            headline: post.title,
+            url: `${SITE_URL}${postHref(post.slug)}`,
+            datePublished: post.date,
+            description: post.description,
+          })),
+        }}
       />
       <PageHero title={copy.blog.title} text={copy.blog.lead} image={photos.interior} crumbs={crumbs} />
       <section className="bg-paper py-16 md:py-20">

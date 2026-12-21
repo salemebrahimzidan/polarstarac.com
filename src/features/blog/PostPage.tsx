@@ -4,6 +4,7 @@ import { PageHero } from '../../components/PageHero.tsx'
 import { Seo } from '../../components/Seo.tsx'
 import { pages, postHref } from '../../content/paths.ts'
 import { getPost } from '../../content/posts.ts'
+import { SITE_URL } from '../../content/site.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
 export default function PostPage() {
@@ -34,6 +35,7 @@ export default function PostPage() {
         description={post.description}
         path={postHref(post.slug)}
         image={post.image.jpg}
+        imageAlt={post.title}
         type="article"
         crumbs={crumbs}
         jsonLd={{
@@ -41,7 +43,12 @@ export default function PostPage() {
           '@type': 'Article',
           headline: post.title,
           datePublished: post.date,
-          author: { '@type': 'Organization', name: company.name },
+          dateModified: post.date,
+          inLanguage: 'ar-SA',
+          image: `${SITE_URL}${post.image.jpg}`,
+          author: { '@type': 'Organization', name: company.name, url: SITE_URL },
+          publisher: { '@type': 'Organization', name: company.name, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+          mainEntityOfPage: `${SITE_URL}${postHref(post.slug)}`,
           description: post.description,
         }}
       />

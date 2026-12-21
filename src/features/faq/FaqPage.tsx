@@ -1,6 +1,6 @@
 import { pages } from '../../content/paths.ts'
 import { PageHero } from '../../components/PageHero.tsx'
-import { Seo } from '../../components/Seo.tsx'
+import { Seo, faqSchema } from '../../components/Seo.tsx'
 import { photos } from '../../content/media.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
 
@@ -16,16 +16,10 @@ export default function FaqPage() {
         title={copy.faq.seoTitle}
         description={copy.faq.seoDescription}
         path={pages.faq}
+        image={photos.office.jpg}
+        imageAlt={copy.faq.title}
         crumbs={crumbs}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: items.map((item) => ({
-            '@type': 'Question',
-            name: item.q,
-            acceptedAnswer: { '@type': 'Answer', text: item.a },
-          })),
-        }}
+        jsonLd={faqSchema(items)}
       />
       <PageHero title={copy.faq.title} text={copy.faq.lead} image={photos.office} crumbs={crumbs} />
       <section className="bg-paper py-16">

@@ -1,6 +1,6 @@
 import { pages } from '../../content/paths.ts'
 import { PageHero } from '../../components/PageHero.tsx'
-import { Seo } from '../../components/Seo.tsx'
+import { Seo, organizationSchema } from '../../components/Seo.tsx'
 import { StatFigure } from '../../components/StatFigure.tsx'
 import { photos } from '../../content/media.ts'
 import { useCopy, useLocalized } from '../../i18n/context.tsx'
@@ -16,7 +16,10 @@ export default function AboutPage() {
         title={copy.about.seoTitle}
         description={copy.about.seoDescription}
         path={pages.about}
+        image={photos.technician.jpg}
+        imageAlt={copy.about.title}
         crumbs={crumbs}
+        jsonLd={organizationSchema()}
       />
       <PageHero
         eyebrow={company.english}
