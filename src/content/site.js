@@ -14,9 +14,6 @@ export const company = {
     hours: 'السبت - الخميس | 7 ص - 10 م',
     reply: 'رد سريع خلال ساعة',
     maps: 'https://maps.app.goo.gl/sRWHNAsaSd5AZWLcA',
-    googleRating: '5.0',
-    googleReviews: 13,
-    rating: '4.9',
     foundedNote: '2024',
 };
 export const socials = [

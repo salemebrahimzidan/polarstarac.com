@@ -85,7 +85,7 @@ function seoTags({ title, description, canonical, image, imageAlt, type, noindex
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     `<meta name="twitter:image:alt" content="${imageAlt}" />`,
-    ...schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`),
+    ...schemas.map((schema) => `<script type="application/ld+json" data-seo="page">${JSON.stringify(schema)}</script>`),
   ].join('\n    ')
 }
 

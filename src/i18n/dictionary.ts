@@ -98,7 +98,6 @@ export type Copy = {
     warrantyEyebrow: string
     warrantyTitle: string
     warrantyText: string
-    rating: string
     coldKicker: string
     coldTitle: string
     coldText: string
@@ -182,7 +181,6 @@ export type Copy = {
     body: string
     support: string
     openMap: string
-    rating: string
     coverage: string
   }
   certificates: {
@@ -225,7 +223,6 @@ export type Copy = {
   crumbs: string
   footer: {
     blurb: string
-    google: string
     rights: string
     areas: string
     sites: string
@@ -330,7 +327,6 @@ export const copy: Record<Locale, Copy> = {
       warrantyEyebrow: 'الضمانات',
       warrantyTitle: 'ضمان شامل يمتد لـ 10 سنوات',
       warrantyText: 'نقدم أفضل ضمان في السوق لنؤكد ثقتنا في جودة خدماتنا ونسعى دائمًا لتحقيق رضاكم التام.',
-      rating: '4.9 / 5 — 98% من عملائنا يوصون بنا، و5.0 على جوجل من {reviews} تقييمًا.',
       coldKicker: 'توريد وتركيب غرف التبريد وثلاجات العرض',
       coldTitle: 'غرف التبريد والتجميد',
       coldText: 'نقدم حلولاً متكاملة لغرف التبريد والتجميد بمواصفات عالمية تناسب الاحتياجات التجارية والصناعية.',
@@ -414,7 +410,6 @@ export const copy: Record<Locale, Copy> = {
       body: 'هذا هو العنوان المنشور للشركة. تغطي الأعمال أحياء ومشاريع جدة ومكة المكرمة.',
       support: 'دعم فني 24/7',
       openMap: 'افتح الموقع على الخريطة',
-      rating: 'خرائط جوجل — تقييم 5.0 من {reviews} عميلًا',
       coverage: 'نطاق الخدمة المنشور',
     },
     certificates: {
@@ -457,7 +452,6 @@ export const copy: Record<Locale, Copy> = {
     crumbs: 'مسار التنقل',
     footer: {
       blurb: 'تصميم وتوريد وتنفيذ أنظمة التكييف المركزي والدكت وأنظمة VRF للفلل والمشاريع التجارية في جدة ومكة، بضمان 10 سنوات على الأعمال المنفذة.',
-      google: '5.0 على جوجل — {reviews} تقييم',
       rights: 'جميع الحقوق محفوظة © {year} {name}',
       areas: 'تصنيف المشاريع',
       sites: '{count} موقع',
@@ -560,7 +554,6 @@ export const copy: Record<Locale, Copy> = {
       warrantyEyebrow: 'Warranties',
       warrantyTitle: 'Coverage that extends to 10 years',
       warrantyText: 'A strong warranty is how we stand behind the work and keep clients confident after handover.',
-      rating: '4.9 / 5 — 98% of clients recommend us, and 5.0 on Google from {reviews} reviews.',
       coldKicker: 'Cold rooms and display refrigerators',
       coldTitle: 'Cold and freezer rooms',
       coldText: 'Complete cold-room and freezer-room solutions for commercial and industrial use.',
@@ -644,7 +637,6 @@ export const copy: Record<Locale, Copy> = {
       body: 'This is the published company address. The work itself covers districts and projects in Jeddah and Makkah.',
       support: '24/7 technical support',
       openMap: 'Open the location in Maps',
-      rating: 'Google Maps — 5.0 from {reviews} clients',
       coverage: 'Published service area',
     },
     certificates: {
@@ -687,7 +679,6 @@ export const copy: Record<Locale, Copy> = {
     crumbs: 'Breadcrumb',
     footer: {
       blurb: 'Design, supply, and installation of central air conditioning, ductwork, and VRF for villas and commercial projects in Jeddah and Makkah, with a 10-year warranty on completed work.',
-      google: '5.0 on Google — {reviews} reviews',
       rights: 'All rights reserved © {year} {name}',
       areas: 'Project categories',
       sites: '{count} sites',

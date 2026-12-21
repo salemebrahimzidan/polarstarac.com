@@ -24,7 +24,7 @@ export default function BranchesPage() {
             <li><a href={whatsappHref()}>واتساب {company.whatsapp}</a></li>
             <li><a href={mailHref()}>{company.email}</a></li>
             <li>{company.hours}</li>
-            <li><a href={company.maps} target="_blank" rel="noreferrer">الخريطة — {company.googleRating} من {company.googleReviews} تقييمًا</a></li>
+            <li><a href={company.maps} target="_blank" rel="noreferrer">الخريطة</a></li>
           </ul>
         </article>
         <h2 className="mt-12 text-2xl font-extrabold">نطاق الخدمة</h2>

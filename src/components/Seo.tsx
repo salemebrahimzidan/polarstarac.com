@@ -123,7 +123,7 @@ export function Seo({ title, description, path, image, imageAlt, type = 'website
     script.type = 'application/ld+json'
     script.dataset.seo = 'page'
     script.text = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)
-    document.head.querySelectorAll('script[data-seo="page"]').forEach((node) => node.remove())
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((node) => node.remove())
     if (schemas.length > 0) document.head.appendChild(script)
 
     return () => {
@@ -167,13 +167,6 @@ export function organizationSchema() {
     ],
     currenciesAccepted: 'SAR',
     knowsLanguage: ['ar', 'en'],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: company.googleRating,
-      reviewCount: company.googleReviews,
-      bestRating: '5',
-      worstRating: '1',
-    },
     sameAs: socials.map((item) => item.href),
   }
 }
