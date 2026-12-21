@@ -89,7 +89,6 @@ export const copy = {
             warrantyEyebrow: 'الضمانات',
             warrantyTitle: 'ضمان شامل يمتد لـ 10 سنوات',
             warrantyText: 'نقدم أفضل ضمان في السوق لنؤكد ثقتنا في جودة خدماتنا ونسعى دائمًا لتحقيق رضاكم التام.',
-            rating: '4.9 / 5 — 98% من عملائنا يوصون بنا، و5.0 على جوجل من {reviews} تقييمًا.',
             coldKicker: 'توريد وتركيب غرف التبريد وثلاجات العرض',
             coldTitle: 'غرف التبريد والتجميد',
             coldText: 'نقدم حلولاً متكاملة لغرف التبريد والتجميد بمواصفات عالمية تناسب الاحتياجات التجارية والصناعية.',
@@ -173,7 +172,6 @@ export const copy = {
             body: 'هذا هو العنوان المنشور للشركة. تغطي الأعمال أحياء ومشاريع جدة ومكة المكرمة.',
             support: 'دعم فني 24/7',
             openMap: 'افتح الموقع على الخريطة',
-            rating: 'خرائط جوجل — تقييم 5.0 من {reviews} عميلًا',
             coverage: 'نطاق الخدمة المنشور',
         },
         certificates: {
@@ -305,7 +303,6 @@ export const copy = {
             warrantyEyebrow: 'Warranties',
             warrantyTitle: 'Coverage that extends to 10 years',
             warrantyText: 'A strong warranty is how we stand behind the work and keep clients confident after handover.',
-            rating: '4.9 / 5 — 98% of clients recommend us, and 5.0 on Google from {reviews} reviews.',
             coldKicker: 'Cold rooms and display refrigerators',
             coldTitle: 'Cold and freezer rooms',
             coldText: 'Complete cold-room and freezer-room solutions for commercial and industrial use.',
@@ -389,7 +386,6 @@ export const copy = {
             body: 'This is the published company address. The work itself covers districts and projects in Jeddah and Makkah.',
             support: '24/7 technical support',
             openMap: 'Open the location in Maps',
-            rating: 'Google Maps — 5.0 from {reviews} clients',
             coverage: 'Published service area',
         },
         certificates: {

@@ -61,7 +61,6 @@ export default function BranchesPage() {
           <a href={company.maps} target="_blank" rel="noreferrer" className="grid content-center rounded-2xl border border-line bg-paper p-6 border-s-4 border-s-gold">
             <MapPin className="size-8 text-gold" />
             <p className="mt-3 text-xl font-extrabold text-ink">{page.openMap}</p>
-            <p className="mt-2 text-sm text-muted">{page.rating.replace('{reviews}', String(company.googleReviews))}</p>
           </a>
         </article>
         <h2 className="mt-14 text-3xl font-extrabold text-ink">{page.coverage}</h2>
