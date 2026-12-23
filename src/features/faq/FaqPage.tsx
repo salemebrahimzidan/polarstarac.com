@@ -16,12 +16,12 @@ export default function FaqPage() {
         title={copy.faq.seoTitle}
         description={copy.faq.seoDescription}
         path={pages.faq}
-        image={photos.office.jpg}
+        image={photos.cassette.jpg}
         imageAlt={copy.faq.title}
         crumbs={crumbs}
         jsonLd={faqSchema(items)}
       />
-      <PageHero title={copy.faq.title} text={copy.faq.lead} image={photos.office} crumbs={crumbs} />
+      <PageHero title={copy.faq.title} text={copy.faq.lead} image={photos.cassette} crumbs={crumbs} />
       <section className="bg-paper py-16">
         <div className="shell max-w-3xl space-y-3">
         {items.map((item) => (

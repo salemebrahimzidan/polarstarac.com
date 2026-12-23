@@ -6,15 +6,15 @@ import { useCopy, useLocalized, usePreferences } from '../i18n/context.tsx'
 import { SmartImage } from './SmartImage.tsx'
 
 const categories = [
-  { icon: MapPin, image: photos.city },
+  { icon: MapPin, image: photos.hero },
   { icon: Building2, image: photos.tower },
-  { icon: Landmark, image: photos.makkah },
+  { icon: Landmark, image: photos.repair },
   { icon: Home, image: photos.villa },
-  { icon: Warehouse, image: photos.office },
-  { icon: Star, image: photos.house },
+  { icon: Warehouse, image: photos.ceiling },
+  { icon: Star, image: photos.floor },
 ] as const
 
-export function ServiceAreaCards() {
+export function ServiceAreaCards({ showImages = true }: { showImages?: boolean }) {
   const copy = useCopy()
   const { locale } = usePreferences()
   const { projects, serviceAreas } = useLocalized()
@@ -81,7 +81,7 @@ export function ServiceAreaCards() {
               tabIndex={selected ? 0 : -1}
               className={`flex w-full items-center gap-2.5 rounded-2xl px-3 py-2.5 text-start transition lg:gap-3 lg:px-3.5 lg:py-3 ${
                 selected
-                  ? 'bg-gold text-white shadow-[0_12px_28px_rgb(225_29_72/0.28)]'
+                  ? 'bg-gold text-white shadow-[0_12px_28px_color-mix(in_oklab,var(--color-gold)_28%,transparent)]'
                   : 'bg-card text-ink ring-1 ring-line hover:ring-gold'
               }`}
               onClick={() => select(index)}
@@ -107,10 +107,14 @@ export function ServiceAreaCards() {
         role="tabpanel"
         aria-labelledby={`area-tab-${active}`}
       >
-        <div className="relative h-44 md:h-56">
-          <SmartImage image={meta.image} alt="" className="h-full w-full object-cover" width={1200} height={560} />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/55 to-[#020617]/10" />
-          <div className="absolute inset-x-0 bottom-0 p-4 text-white md:p-6">
+        <div className={`relative ${showImages ? 'h-44 md:h-56' : 'bg-ink'}`}>
+          {showImages ? (
+            <>
+              <SmartImage image={meta.image} alt="" className="h-full w-full object-cover" width={1200} height={560} />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/55 to-[#020617]/10" />
+            </>
+          ) : null}
+          <div className={`${showImages ? 'absolute inset-x-0 bottom-0' : ''} p-4 text-white md:p-6`}>
             <div className="flex items-start gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/15 backdrop-blur-sm">
                 <Icon className="size-5" aria-hidden="true" />

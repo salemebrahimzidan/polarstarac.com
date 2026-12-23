@@ -56,7 +56,7 @@ export const projects: ProjectRecord[] = [
     category: 'makkah',
     area: 'مكة المكرمة',
     slug: 'makkah-wali-alahd-9',
-    image: photos.makkah,
+    image: photos.repair,
     summary:
       'نفّذت شركة بولار ستار مشروع تكييف عمارة سكنية في مكة المكرمة بمخطط ولي العهد 9: 12 شقة سكنية وفيلا دوبلكس في الروف، بإجمالي 55 طن تبريد و550 مترًا من مواسير النحاس، بمكيفات أو جنرال الإنفرتر.',
     facts: [
@@ -118,28 +118,28 @@ export const showcase = [
     tag: 'التبريد المركزي',
     title: 'تم تنفيذ المشروع في مركز تجاري كبير لضمان راحة العملاء والزوار',
     items: ['سعة تبريد عالية', 'تكييف لمساحات واسعة', 'توفير في استهلاك الطاقة'],
-    image: photos.retail,
+    image: photos.warehouse,
     href: '/central-ac-jeddah',
   },
   {
     tag: 'الصيانة والدعم',
     title: 'تحديث وصيانة نظام التكييف الخاص بمجمع إداري كبير',
     items: ['فحص شامل للنظام', 'استبدال القطع التالفة', 'تحسين كفاءة الطاقة'],
-    image: photos.office,
+    image: photos.tower,
     href: '/الصيانة-الدورية',
   },
   {
     tag: 'التبريد المتخصص',
     title: 'حلول لتبريد المخازن وحفظ البضائع في درجات حرارة مناسبة',
     items: ['تصميم مخصص', 'تحكم دقيق في الحرارة', 'نظام مراقبة مستمر'],
-    image: photos.warehouse,
+    image: photos.repair,
     href: '/services/cold-rooms',
   },
   {
     tag: 'تقنيات VRF / VRV',
     title: 'حلول تبريد تعتمد على توزيع الفريون المتغير لكفاءة أعلى وتوفير',
     items: ['تشغيل هادئ', 'تحكم مستقل لكل غرفة', 'عمر افتراضي طويل'],
-    image: photos.tower,
+    image: photos.vrf,
     href: '/توريد-وتركيب-انظمه-vrf-سيستم-للمشاريع-في',
   },
 ] as const

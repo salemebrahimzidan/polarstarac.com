@@ -25,7 +25,7 @@ export default function ContactPage() {
         title={copy.contact.seoTitle}
         description={copy.contact.seoDescription}
         path={pages.contact}
-        image={photos.office.jpg}
+        image={photos.install.jpg}
         imageAlt={copy.contact.title}
         crumbs={crumbs}
         jsonLd={[
@@ -44,7 +44,7 @@ export default function ContactPage() {
         eyebrow={copy.contact.eyebrow}
         title={copy.contact.title}
         text={copy.contact.lead}
-        image={photos.office}
+        image={photos.install}
         crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-20">

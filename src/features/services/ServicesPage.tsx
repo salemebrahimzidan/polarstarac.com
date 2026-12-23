@@ -18,7 +18,7 @@ export default function ServicesPage() {
         title={copy.services.seoTitle}
         description={copy.services.seoDescription}
         path={pages.services}
-        image={photos.industrial.jpg}
+        image={photos.hero.jpg}
         imageAlt={copy.services.title}
         crumbs={crumbs}
         jsonLd={{
@@ -36,7 +36,7 @@ export default function ServicesPage() {
       <PageHero
         title={copy.services.title}
         text={copy.services.lead}
-        image={photos.industrial}
+        image={photos.hero}
         crumbs={crumbs}
       />
       <section className="bg-paper py-10 md:py-14">

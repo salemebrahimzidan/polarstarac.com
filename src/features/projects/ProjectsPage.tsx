@@ -23,7 +23,7 @@ export default function ProjectsPage() {
         title={copy.projects.seoTitle}
         description={copy.projects.seoDescription}
         path="/projects"
-        image={photos.tower.jpg}
+        image={photos.villa.jpg}
         imageAlt={copy.projects.title}
         crumbs={crumbs}
         jsonLd={{
@@ -37,7 +37,7 @@ export default function ProjectsPage() {
       <PageHero
         title={copy.projects.title}
         text={copy.projects.lead}
-        image={photos.tower}
+        image={photos.villa}
         crumbs={crumbs}
       />
       <section className="bg-paper py-10 md:py-20">

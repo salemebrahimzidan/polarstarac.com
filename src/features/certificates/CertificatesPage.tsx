@@ -17,7 +17,7 @@ export default function CertificatesPage() {
         title={page.seoTitle}
         description={page.seoDescription}
         path={pages.certificates}
-        image={photos.pipes.jpg}
+        image={photos.copper.jpg}
         imageAlt={page.title}
         crumbs={crumbs}
         jsonLd={{
@@ -31,7 +31,7 @@ export default function CertificatesPage() {
       <PageHero
         title={page.title}
         text={page.lead}
-        image={photos.pipes}
+        image={photos.copper}
         crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-20">

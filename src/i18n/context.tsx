@@ -65,7 +65,7 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme
   localStorage.setItem('polarstar-theme', theme)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#07111c' : '#0a192f')
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a192f' : '#0774b7')
 }
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {

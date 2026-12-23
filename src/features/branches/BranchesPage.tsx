@@ -19,7 +19,7 @@ export default function BranchesPage() {
         title={page.seoTitle}
         description={page.seoDescription}
         path={pages.branches}
-        image={photos.city.jpg}
+        image={photos.install.jpg}
         imageAlt={page.title}
         crumbs={crumbs}
         jsonLd={[
@@ -37,7 +37,7 @@ export default function BranchesPage() {
       <PageHero
         title={page.title}
         text={page.lead}
-        image={photos.city}
+        image={photos.install}
         crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-20">

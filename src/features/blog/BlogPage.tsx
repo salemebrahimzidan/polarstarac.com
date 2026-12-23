@@ -18,7 +18,7 @@ export default function BlogPage() {
         title={copy.blog.seoTitle}
         description={copy.blog.seoDescription}
         path={pages.blog}
-        image={photos.interior.jpg}
+        image={photos.floor.jpg}
         imageAlt={copy.blog.title}
         crumbs={crumbs}
         jsonLd={{
@@ -36,7 +36,7 @@ export default function BlogPage() {
           })),
         }}
       />
-      <PageHero title={copy.blog.title} text={copy.blog.lead} image={photos.interior} crumbs={crumbs} />
+      <PageHero title={copy.blog.title} text={copy.blog.lead} image={photos.floor} crumbs={crumbs} />
       <section className="bg-paper py-16 md:py-20">
         <div className="shell grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
