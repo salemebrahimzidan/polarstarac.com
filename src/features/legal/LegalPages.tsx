@@ -11,8 +11,8 @@ export function PrivacyPage() {
 
   return (
     <>
-      <Seo title={`${copy.legal.privacyTitle} | ${company.short}`} description={copy.legal.privacyDescription} path={pages.privacy} image={photos.office.jpg} imageAlt={copy.legal.privacyTitle} crumbs={crumbs} />
-      <PageHero title={copy.legal.privacyTitle} text={copy.legal.privacyLead} image={photos.office} crumbs={crumbs} />
+      <Seo title={`${copy.legal.privacyTitle} | ${company.short}`} description={copy.legal.privacyDescription} path={pages.privacy} image={photos.warehouse.jpg} imageAlt={copy.legal.privacyTitle} crumbs={crumbs} />
+      <PageHero title={copy.legal.privacyTitle} text={copy.legal.privacyLead} image={photos.warehouse} crumbs={crumbs} />
       <article className="prose-page">
         <p>{copy.legal.privacyIntro}</p>
         {privacySections.map((section) => (
@@ -35,8 +35,8 @@ export function TermsPage() {
 
   return (
     <>
-      <Seo title={`${copy.legal.termsTitle} | ${company.short}`} description={copy.legal.termsDescription} path={pages.terms} image={photos.office.jpg} imageAlt={copy.legal.termsTitle} crumbs={crumbs} />
-      <PageHero title={copy.legal.termsTitle} text={copy.legal.termsLead} image={photos.office} crumbs={crumbs} />
+      <Seo title={`${copy.legal.termsTitle} | ${company.short}`} description={copy.legal.termsDescription} path={pages.terms} image={photos.pipes.jpg} imageAlt={copy.legal.termsTitle} crumbs={crumbs} />
+      <PageHero title={copy.legal.termsTitle} text={copy.legal.termsLead} image={photos.pipes} crumbs={crumbs} />
       <article className="prose-page">
         {termsSections.map((section) => (
           <section key={section.title}>

@@ -211,7 +211,7 @@ export default function HomePage() {
         <div className="shell grid gap-5 lg:grid-cols-2">
           <article className="overflow-hidden rounded-[1.5rem] bg-white">
             <div className="relative h-52 bg-ink">
-              <SmartImage image={photos.warehouse} alt="" className="h-full w-full object-cover" />
+              <SmartImage image={photos.cold} alt="" className="h-full w-full object-cover" />
             </div>
             <div className="p-7">
               <p className="eyebrow">{home.coldKicker}</p>
@@ -226,12 +226,11 @@ export default function HomePage() {
             </div>
           </article>
           <article className="overflow-hidden rounded-[1.5rem] bg-white">
-            <div className="relative h-52 bg-ink">
-              <SmartImage image={photos.retail} alt="" className="h-full w-full object-cover" />
+            <div className="flex h-52 items-end bg-ink px-7 py-6 text-white">
+              <h2 className="text-2xl font-extrabold">{home.displayTitle}</h2>
             </div>
             <div className="p-7">
-              <h2 className="text-2xl font-extrabold text-ink">{home.displayTitle}</h2>
-              <p className="mt-3 leading-8 text-muted">{home.displayText}</p>
+              <p className="leading-8 text-muted">{home.displayText}</p>
               <ul className="mt-4 space-y-2 text-sm text-ink">
                 {home.displayItems.map((item) => (
                   <li key={item} className="flex gap-2"><Check className="mt-1 size-3.5 shrink-0 text-gold" aria-hidden="true" /><span>{item}</span></li>
@@ -251,9 +250,6 @@ export default function HomePage() {
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {showcase.map((item) => (
               <Link key={item.title} to={item.href} className="group overflow-hidden rounded-[1.5rem] bg-white">
-                <div className="relative h-48 overflow-hidden bg-ink">
-                  <SmartImage image={item.image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                </div>
                 <div className="p-5">
                   <p className="text-xs font-bold text-gold">{item.tag}</p>
                   <h3 className="mt-2 font-extrabold leading-7">{item.title}</h3>
@@ -280,7 +276,7 @@ export default function HomePage() {
             <Link to={pages.projects} className="btn btn-ink px-5 py-3 text-sm">{copy.actions.allProjects}</Link>
           </div>
           <div className="mt-8">
-            <ServiceAreaCards />
+            <ServiceAreaCards showImages={false} />
           </div>
         </div>
       </section>

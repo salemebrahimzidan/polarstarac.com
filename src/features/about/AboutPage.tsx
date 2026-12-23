@@ -16,7 +16,7 @@ export default function AboutPage() {
         title={copy.about.seoTitle}
         description={copy.about.seoDescription}
         path={pages.about}
-        image={photos.technician.jpg}
+        image={photos.ceiling.jpg}
         imageAlt={copy.about.title}
         crumbs={crumbs}
         jsonLd={organizationSchema()}
@@ -25,7 +25,7 @@ export default function AboutPage() {
         eyebrow={company.english}
         title={copy.about.title}
         text={about.lead}
-        image={photos.technician}
+        image={photos.ceiling}
         crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-24">

@@ -36,7 +36,7 @@ export default function ProjectPage() {
         title={`${project.name} | ${company.short}`}
         description={project.summary}
         path={`/projects/${project.slug}`}
-        image={(project.image ?? photos.makkah).jpg}
+        image={(project.image ?? photos.repair).jpg}
         imageAlt={project.name}
         crumbs={crumbs}
         jsonLd={{
@@ -45,7 +45,7 @@ export default function ProjectPage() {
           headline: project.name,
           description: project.summary,
           inLanguage: 'ar-SA',
-          image: `${SITE_URL}${(project.image ?? photos.makkah).jpg}`,
+          image: `${SITE_URL}${(project.image ?? photos.repair).jpg}`,
           author: { '@type': 'Organization', name: company.name, url: SITE_URL },
           publisher: { '@type': 'Organization', name: company.name },
           mainEntityOfPage: `${SITE_URL}/projects/${project.slug}`,
@@ -54,7 +54,7 @@ export default function ProjectPage() {
       <PageHero
         title={project.name}
         text={project.summary}
-        image={project.image ?? photos.makkah}
+        image={project.image ?? photos.repair}
         crumbs={crumbs}
       />
       <section className="bg-paper py-16 md:py-20">
